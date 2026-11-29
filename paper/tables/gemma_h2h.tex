@@ -1,0 +1,49 @@
+\begin{table}[t]
+\centering
+\caption{Gemma~3 1B-it: Google's Q4\_0 QAT release against our same-budget runs from the original
+checkpoint ($E_f$, lower is better; best per row in bold). The QAT release was trained by Google with an
+undisclosed budget; Q4\_0-only, noise and \method{} use 25M tokens of self-distillation each. The last rows
+give the geometric-mean advantage over the original model in each exporter group.}
+\label{tab:gemma-h2h}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccc}
+\toprule
+Exporter & Original & Google QAT & Q4\_0-only & Noise & \method{} & + anchor \\
+\midrule
+\multicolumn{7}{l}{\emph{llama.cpp, plain}} \\
+Drift (BF16) & 0.000 & 0.138 & 0.132 & 0.065 & 0.074 & 0.039 \\
+Q8\_0 & \textbf{0.004} & 0.140 & 0.134 & 0.066 & 0.076 & 0.041 \\
+Q5\_K\_M & \textbf{0.054} & 0.160 & 0.161 & 0.090 & 0.094 & 0.069 \\
+Q4\_K\_M & \textbf{0.090} & 0.204 & 0.189 & 0.105 & 0.116 & 0.093 \\
+Q4\_K\_S & 0.112 & 0.221 & 0.201 & 0.116 & 0.128 & \textbf{0.106} \\
+Q4\_1 & 0.229 & 0.266 & 0.251 & 0.182 & 0.170 & \textbf{0.163} \\
+Q4\_0 & 0.262 & \textbf{0.068} & 0.121 & 0.198 & 0.174 & 0.171 \\
+IQ4\_NL & 0.159 & 0.230 & 0.201 & 0.142 & 0.144 & \textbf{0.130} \\
+IQ4\_XS & 0.156 & 0.232 & 0.200 & 0.144 & 0.145 & \textbf{0.131} \\
+Q3\_K\_M & 0.195 & 0.189 & 0.187 & 0.163 & 0.167 & \textbf{0.152} \\
+Q3\_K\_S & 0.417 & 0.287 & 0.278 & 0.279 & \textbf{0.254} & 0.258 \\
+Q2\_K & 0.408 & 0.324 & 0.310 & 0.268 & \textbf{0.249} & 0.254 \\
+\midrule
+\multicolumn{7}{l}{\emph{llama.cpp, importance matrix}} \\
+Q4\_K\_M & \textbf{0.057} & 0.181 & 0.169 & 0.098 & 0.102 & 0.077 \\
+IQ4\_XS & 0.104 & 0.205 & 0.181 & 0.117 & 0.124 & \textbf{0.104} \\
+Q3\_K\_M & 0.130 & 0.190 & 0.179 & 0.129 & 0.135 & \textbf{0.120} \\
+IQ3\_XXS & 0.226 & 0.301 & 0.268 & 0.194 & 0.196 & \textbf{0.192} \\
+Q2\_K & 0.266 & 0.284 & 0.262 & 0.205 & 0.206 & \textbf{0.203} \\
+IQ2\_M & 0.316 & 0.369 & 0.332 & \textbf{0.247} & 0.250 & 0.262 \\
+\midrule
+\multicolumn{7}{l}{\emph{Data-free libraries (FineWeb-Edu)}} \\
+bitsandbytes NF4 & 0.226 & 0.244 & 0.204 & 0.154 & 0.140 & \textbf{0.136} \\
+bitsandbytes FP4 & 0.404 & 0.397 & 0.327 & 0.258 & \textbf{0.224} & 0.238 \\
+HQQ 4-bit & 0.244 & 0.218 & 0.198 & 0.164 & 0.158 & \textbf{0.152} \\
+HQQ 3-bit & 1.214 & 0.880 & 0.789 & 0.612 & \textbf{0.444} & 0.530 \\
+MLX 4-bit & 0.317 & 0.222 & 0.211 & 0.206 & \textbf{0.178} & 0.185 \\
+MLX 3-bit & 1.580 & 1.232 & 1.036 & 0.851 & \textbf{0.481} & 0.547 \\
+\midrule
+Geo.\ mean adv., plain & 1.00$\times$ & 0.63$\times$ & 0.63$\times$ & 0.85$\times$ & 0.84$\times$ & \textbf{0.98$\times$} \\
+Geo.\ mean adv., imatrix & 1.00$\times$ & 0.64$\times$ & 0.70$\times$ & 1.00$\times$ & 0.97$\times$ & \textbf{1.07$\times$} \\
+Geo.\ mean adv., data-free & 1.00$\times$ & 1.18$\times$ & 1.35$\times$ & 1.64$\times$ & \textbf{2.04$\times$} & 1.93$\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}

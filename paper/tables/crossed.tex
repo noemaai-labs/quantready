@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\caption{Exporter family and evaluation text crossed, for a retrained unanchored Qwen3-1.7B checkpoint. Each family is
+scored on WikiText-2 (100 windows of 512 tokens, second halves scored, as llama-perplexity scores them) and on the
+held-out FineWeb-Edu region: llama.cpp in its own engine, on 100 windows of that region scored the same way, and the
+libraries through one PyTorch path with every model in bf16, on the 24 windows of the library harness with every
+position scored. For each, the drift on that text and path, the median (range) normalized residual $\rho_f$ over the
+family's six exporters of Table~\ref{tab:share}, and the geometric-mean advantage over those six.}
+\label{tab:crossed}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{WikiText-2} & \multicolumn{3}{c}{FineWeb-Edu} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Family & Drift & $\rho_f$ & Advantage & Drift & $\rho_f$ & Advantage \\
+\midrule
+data-free libraries & 0.0202 & 0.37 (0.27--0.54) & 2.24$\times$ & 0.0170 & 0.34 (0.24--0.46) & 2.47$\times$ \\
+llama.cpp plain & 0.0189 & 0.46 (0.34--0.66) & 1.79$\times$ & 0.0130 & 0.42 (0.32--0.66) & 1.94$\times$ \\
+llama.cpp imatrix & 0.0189 & 0.77 (0.61--0.81) & 1.05$\times$ & 0.0130 & 0.72 (0.55--0.80) & 1.13$\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}

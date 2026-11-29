@@ -1,0 +1,35 @@
+\begin{table}[h]
+\centering
+\caption{Emulated formats across scale for the 6{,}000-step runs: geometric-mean advantage by kind of format
+change, and the advantage under GPTQ and the AWQ-style baseline (both with groups of 128). The AWQ-style
+baseline was added late and is missing where the original model's run predates it; $^\ddagger$ as in
+Table~\ref{tab:baselines}. The suite's permuted groupings need a full index per weight, which did not fit in GPU
+memory at 8B, so 8B is omitted.}
+\label{tab:emulated-scale}
+\small
+\begin{tabular}{llccccccc}
+\toprule
+Model & Training & Native & Membership & Group size & Function & Realistic & GPTQ & AWQ-style \\
+\midrule
+Qwen3 0.6B & \method{} & \textbf{1.72$\times$} & \textbf{1.59$\times$} & \textbf{1.99$\times$} & \textbf{1.61$\times$} & \textbf{1.55$\times$} & \textbf{1.20$\times$} & -- \\
+ & Noise & \textbf{1.49$\times$} & \textbf{1.44$\times$} & \textbf{1.55$\times$} & \textbf{1.48$\times$} & \textbf{1.42$\times$} & \textbf{1.19$\times$} & -- \\
+ & Q4\_0-only & \textbf{3.99$\times$} & 1.00$\times$ & \textbf{1.70$\times$} & 0.91$\times$ & 0.83$\times$ & 0.64$\times$ & -- \\
+\midrule
+Qwen3 1.7B & \method{} & \textbf{2.34$\times$} & \textbf{2.01$\times$} & \textbf{3.23$\times$} & \textbf{2.15$\times$} & \textbf{1.69$\times$} & \textbf{1.15$\times$} & -- \\
+ & \quad + anchor$^\ddagger$ & \textbf{2.40$\times$} & \textbf{2.07$\times$} & \textbf{3.14$\times$} & \textbf{2.04$\times$} & \textbf{1.61$\times$} & \textbf{1.17$\times$} & -- \\
+ & Noise & \textbf{2.05$\times$} & \textbf{1.82$\times$} & \textbf{2.62$\times$} & \textbf{1.95$\times$} & \textbf{1.54$\times$} & \textbf{1.18$\times$} & -- \\
+ & Q4\_0-only & \textbf{4.52$\times$} & \textbf{1.35$\times$} & \textbf{3.05$\times$} & \textbf{1.32$\times$} & \textbf{1.02$\times$} & 0.76$\times$ & -- \\
+\midrule
+Qwen3 4B & \method{} & \textbf{1.28$\times$} & \textbf{1.21$\times$} & \textbf{1.39$\times$} & \textbf{1.21$\times$} & \textbf{1.22$\times$} & 0.92$\times$ & -- \\
+ & \quad + anchor$^\ddagger$ & \textbf{1.58$\times$} & \textbf{1.44$\times$} & \textbf{1.59$\times$} & \textbf{1.47$\times$} & \textbf{1.41$\times$} & \textbf{1.11$\times$} & -- \\
+ & Noise & \textbf{1.27$\times$} & \textbf{1.18$\times$} & \textbf{1.27$\times$} & \textbf{1.19$\times$} & \textbf{1.17$\times$} & 0.95$\times$ & -- \\
+ & Q4\_0-only & \textbf{1.93$\times$} & 0.90$\times$ & \textbf{1.35$\times$} & 0.91$\times$ & 0.91$\times$ & 0.78$\times$ & -- \\
+\midrule
+Gemma 3 1B & \method{} & \textbf{1.68$\times$} & \textbf{1.67$\times$} & \textbf{1.96$\times$} & \textbf{1.58$\times$} & \textbf{1.50$\times$} & \textbf{1.40$\times$} & \textbf{1.23$\times$} \\
+ & \quad + anchor & \textbf{1.73$\times$} & \textbf{1.69$\times$} & \textbf{1.94$\times$} & \textbf{1.63$\times$} & \textbf{1.53$\times$} & \textbf{1.38$\times$} & \textbf{1.29$\times$} \\
+ & Noise & \textbf{1.44$\times$} & \textbf{1.52$\times$} & \textbf{1.59$\times$} & \textbf{1.46$\times$} & \textbf{1.42$\times$} & \textbf{1.37$\times$} & \textbf{1.25$\times$} \\
+ & Q4\_0-only & \textbf{2.62$\times$} & \textbf{1.21$\times$} & \textbf{1.66$\times$} & \textbf{1.16$\times$} & \textbf{1.06$\times$} & 0.98$\times$ & 0.91$\times$ \\
+ & Google QAT & \textbf{4.09$\times$} & \textbf{1.07$\times$} & \textbf{1.67$\times$} & \textbf{1.01$\times$} & 0.92$\times$ & 0.84$\times$ & 0.80$\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}

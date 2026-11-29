@@ -1,0 +1,164 @@
+{
+ "stock8b/BF16": {
+  "kld_chunks": [],
+  "llama_commit": "19ff817fb25e9a1b838b1d7f9f4325f7bf9779c4",
+  "text": "wiki",
+  "ctx": 2048,
+  "chunks": 25,
+  "file_bytes": 16388043744,
+  "secs": 5.0
+ },
+ "stock8b/Q4_K_M": {
+  "kld_chunks": [],
+  "llama_commit": "19ff817fb25e9a1b838b1d7f9f4325f7bf9779c4",
+  "text": "wiki",
+  "ctx": 2048,
+  "chunks": 25,
+  "file_bytes": 5027783648,
+  "secs": 3.4
+ },
+ "stock8b/Q4_0": {
+  "kld_chunks": [],
+  "llama_commit": "19ff817fb25e9a1b838b1d7f9f4325f7bf9779c4",
+  "text": "wiki",
+  "ctx": 2048,
+  "chunks": 25,
+  "file_bytes": 4774749152,
+  "secs": 3.2
+ },
+ "stock8b/Q3_K_M": {
+  "kld_chunks": [],
+  "llama_commit": "19ff817fb25e9a1b838b1d7f9f4325f7bf9779c4",
+  "text": "wiki",
+  "ctx": 2048,
+  "chunks": 25,
+  "file_bytes": 4124160992,
+  "secs": 3.1
+ },
+ "stock8b/Q2_K": {
+  "kld_chunks": [],
+  "llama_commit": "19ff817fb25e9a1b838b1d7f9f4325f7bf9779c4",
+  "text": "wiki",
+  "ctx": 2048,
+  "chunks": 25,
+  "file_bytes": 3281732576,
+  "secs": 3.0
+ },
+ "stock8b/Q4_K_M-imat": {
+  "kld_chunks": [],
+  "llama_commit": "19ff817fb25e9a1b838b1d7f9f4325f7bf9779c4",
+  "text": "wiki",
+  "ctx": 2048,
+  "chunks": 25,
+  "file_bytes": 5027783904,
+  "secs": 3.5
+ },
+ "stock8b/IQ4_XS-imat": {
+  "kld_chunks": [],
+  "llama_commit": "19ff817fb25e9a1b838b1d7f9f4325f7bf9779c4",
+  "text": "wiki",
+  "ctx": 2048,
+  "chunks": 25,
+  "file_bytes": 4561839328,
+  "secs": 2.8
+ },
+ "stock8b/IQ3_XXS-imat": {
+  "kld_chunks": [],
+  "llama_commit": "19ff817fb25e9a1b838b1d7f9f4325f7bf9779c4",
+  "text": "wiki",
+  "ctx": 2048,
+  "chunks": 25,
+  "file_bytes": 3369632992,
+  "secs": 2.6
+ },
+ "stock8b/Q2_K-imat": {
+  "kld_chunks": [],
+  "llama_commit": "19ff817fb25e9a1b838b1d7f9f4325f7bf9779c4",
+  "text": "wiki",
+  "ctx": 2048,
+  "chunks": 25,
+  "file_bytes": 3281732832,
+  "secs": 2.8
+ },
+ "RA200/BF16": {
+  "kld_chunks": [],
+  "llama_commit": "19ff817fb25e9a1b838b1d7f9f4325f7bf9779c4",
+  "text": "wiki",
+  "ctx": 2048,
+  "chunks": 25,
+  "file_bytes": 16388043616,
+  "secs": 5.4
+ },
+ "RA200/Q4_K_M": {
+  "kld_chunks": [],
+  "llama_commit": "19ff817fb25e9a1b838b1d7f9f4325f7bf9779c4",
+  "text": "wiki",
+  "ctx": 2048,
+  "chunks": 25,
+  "file_bytes": 5027783520,
+  "secs": 3.2
+ },
+ "RA200/Q4_0": {
+  "kld_chunks": [],
+  "llama_commit": "19ff817fb25e9a1b838b1d7f9f4325f7bf9779c4",
+  "text": "wiki",
+  "ctx": 2048,
+  "chunks": 25,
+  "file_bytes": 4774749024,
+  "secs": 3.2
+ },
+ "RA200/Q3_K_M": {
+  "kld_chunks": [],
+  "llama_commit": "19ff817fb25e9a1b838b1d7f9f4325f7bf9779c4",
+  "text": "wiki",
+  "ctx": 2048,
+  "chunks": 25,
+  "file_bytes": 4124160864,
+  "secs": 3.8
+ },
+ "RA200/Q2_K": {
+  "kld_chunks": [],
+  "llama_commit": "19ff817fb25e9a1b838b1d7f9f4325f7bf9779c4",
+  "text": "wiki",
+  "ctx": 2048,
+  "chunks": 25,
+  "file_bytes": 3281732448,
+  "secs": 2.6
+ },
+ "RA200/Q4_K_M-imat": {
+  "kld_chunks": [],
+  "llama_commit": "19ff817fb25e9a1b838b1d7f9f4325f7bf9779c4",
+  "text": "wiki",
+  "ctx": 2048,
+  "chunks": 25,
+  "file_bytes": 5027783744,
+  "secs": 3.3
+ },
+ "RA200/IQ4_XS-imat": {
+  "kld_chunks": [],
+  "llama_commit": "19ff817fb25e9a1b838b1d7f9f4325f7bf9779c4",
+  "text": "wiki",
+  "ctx": 2048,
+  "chunks": 25,
+  "file_bytes": 4561839168,
+  "secs": 2.8
+ },
+ "RA200/IQ3_XXS-imat": {
+  "kld_chunks": [],
+  "llama_commit": "19ff817fb25e9a1b838b1d7f9f4325f7bf9779c4",
+  "text": "wiki",
+  "ctx": 2048,
+  "chunks": 25,
+  "file_bytes": 3369632832,
+  "secs": 3.1
+ },
+ "RA200/Q2_K-imat": {
+  "kld_chunks": [],
+  "llama_commit": "19ff817fb25e9a1b838b1d7f9f4325f7bf9779c4",
+  "text": "wiki",
+  "ctx": 2048,
+  "chunks": 25,
+  "file_bytes": 3281732672,
+  "secs": 2.6
+ }
+}

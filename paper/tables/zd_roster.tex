@@ -1,0 +1,32 @@
+\begin{table*}[t]
+\centering
+\caption{Zero-drift preparation with the selected recipe on every model of the roster, unchanged: drift of the bf16
+export, geometric-mean advantage over the original's own exports with a 95\% paired bootstrap interval over all 30
+exporters, per precision tier, under the importance-matrix formats and the data-free libraries, the number of
+exporters improved, and the weakest exporter. Each model is scored against its original exported on the same GPU type.
+$^{\dagger,\ddagger}$Archived factors come from a rerun (\S\ref{sec:zd}, \S\ref{sec:zd-limits}).}
+\label{tab:zd-roster}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccccccl}
+\toprule
+Model & Drift & All 30 & 4-bit & $\le$3-bit & imatrix & Libraries & Improved & Weakest \\
+\midrule
+Qwen3 1.7B & 0.0001 & 2.12$\times$ [2.06, 2.17] & 2.29$\times$ & 1.99$\times$ & 1.30$\times$ & 2.75$\times$ & 30/30 & IQ3\_M (im.) (1.11) \\
+Qwen3 8B & 0.0001 & 1.84$\times$ [1.78, 1.91] & 2.18$\times$ & 1.59$\times$ & 1.15$\times$ & 2.67$\times$ & 28/30 & IQ3\_XS (im.) (0.95) \\
+Qwen3.5 2B (hybrid) & 0.0001 & 1.15$\times$ [1.14, 1.16] & 1.15$\times$ & 1.14$\times$ & 1.05$\times$ & 1.18$\times$ & 29/30 & IQ3\_XXS (im.) (0.98) \\
+Qwen2.5 1.5B$^\dagger$ & 0.0001 & 1.34$\times$ [1.33, 1.36] & 1.36$\times$ & 1.32$\times$ & 1.09$\times$ & 1.50$\times$ & 28/30 & IQ3\_M (im.) (0.98) \\
+Gemma 4 E2B & 0.0001 & 1.47$\times$ [1.45, 1.49] & 1.42$\times$ & 1.52$\times$ & 1.21$\times$ & 1.60$\times$ & 30/30 & IQ3\_XS (im.) (1.08) \\
+Gemma 3 1B$^\dagger$ & 0.0001 & 1.51$\times$ [1.49, 1.52] & 1.53$\times$ & 1.45$\times$ & 1.20$\times$ & 1.75$\times$ & 30/30 & IQ3\_XXS (im.) (1.09) \\
+Granite 4.1 3B & 0.0001 & 1.53$\times$ [1.49, 1.57] & 1.63$\times$ & 1.37$\times$ & 1.06$\times$ & 1.78$\times$ & 28/30 & IQ3\_M (im.) (0.95) \\
+Granite 3.3 2B$^\ddagger$ & 0.0001 & 1.43$\times$ [1.40, 1.45] & 1.52$\times$ & 1.29$\times$ & 0.97$\times$ & 1.81$\times$ & 22/30 & IQ2\_M (im.) (0.88) \\
+SmolLM3 3B$^\dagger$ & 0.0001 & 1.20$\times$ [1.19, 1.21] & 1.26$\times$ & 1.15$\times$ & 1.05$\times$ & 1.41$\times$ & 28/30 & IQ3\_XXS (im.) (0.93) \\
+SmolLM2 1.7B$^\dagger$ & 0.0001 & 1.71$\times$ [1.66, 1.77] & 1.71$\times$ & 1.74$\times$ & 1.10$\times$ & 2.64$\times$ & 29/30 & IQ3\_M (im.) (1.00) \\
+OLMo 3 7B & 0.0000 & 1.04$\times$ [1.03, 1.05] & 1.03$\times$ & 1.06$\times$ & 1.00$\times$ & 1.10$\times$ & 25/30 & Q4\_K\_S (im.) (0.89) \\
+OLMo 2 7B & 0.0000 & 1.13$\times$ [1.12, 1.15] & 1.13$\times$ & 1.15$\times$ & 1.09$\times$ & 1.27$\times$ & 28/30 & Q4\_K\_S (im.) (0.99) \\
+Mistral 7B v0.3 & 0.0000 & 1.28$\times$ [1.27, 1.29] & 1.35$\times$ & 1.19$\times$ & 1.01$\times$ & 1.57$\times$ & 27/30 & IQ3\_XXS (im.) (0.96) \\
+Gemma 3 1B-it & 0.0002 & 1.47$\times$ [1.44, 1.51] & 1.46$\times$ & 1.46$\times$ & 1.20$\times$ & 1.66$\times$ & 30/30 & IQ4\_XS (im.) (1.05) \\
+Gemma 4 E2B-it & 0.0004 & 1.19$\times$ [1.18, 1.20] & 1.19$\times$ & 1.20$\times$ & 1.13$\times$ & 1.18$\times$ & 26/30 & IQ4\_XS (im.) (0.97) \\
+\bottomrule
+\end{tabular}
+\end{table*}

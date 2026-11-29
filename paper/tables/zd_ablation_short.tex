@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering
+\caption{Zero-drift preparation of Qwen3-1.7B: geometric-mean advantage over the original's exports, and the number of
+the 30 exporters improved; the best value of each column is in bold. Below the rule, drift-paying \method{} and
+Pre-SINQ, each against the original on its own hardware.}
+\label{tab:zdshort}
+\small
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{lcccccc}
+\toprule
+Run & Drift & All 30 & $\le$3-bit & imatrix & Libs & Improved \\
+\midrule
+63 formats (pilot) & 0.000 & 1.58$\times$ & 1.57$\times$ & 1.19$\times$ & 1.81$\times$ & 30/30 \\
+Realistic formats & 0.000 & 1.56$\times$ & 1.58$\times$ & 1.18$\times$ & 1.81$\times$ & 30/30 \\
+Q4\_0 only & 0.000 & 1.64$\times$ & 1.62$\times$ & 1.20$\times$ & 1.81$\times$ & 30/30 \\
++ scale gradient & 0.000 & 1.70$\times$ & 1.67$\times$ & 1.22$\times$ & 2.06$\times$ & 30/30 \\
++ AWQ start & 0.000 & 1.79$\times$ & 1.75$\times$ & 1.16$\times$ & 2.05$\times$ & 29/30 \\
++ gentle AWQ start & 0.000 & 1.79$\times$ & 1.74$\times$ & 1.21$\times$ & 2.07$\times$ & 30/30 \\
++ wide bounds, DRO & 0.000 & 1.94$\times$ & 1.87$\times$ & 1.25$\times$ & 2.30$\times$ & 30/30 \\
+All three (recipe) & 0.000 & \textbf{2.12$\times$} & \textbf{1.99$\times$} & \textbf{1.30$\times$} & \textbf{2.75$\times$} & 30/30 \\
++ drift-spending stage & 0.009 & 1.73$\times$ & 1.93$\times$ & 1.23$\times$ & 2.54$\times$ & 27/30 \\
+\midrule Anchored \method{} & 0.010 & 1.48$\times$ & 1.63$\times$ & 1.14$\times$ & 2.26$\times$ & 25/30 \\
+Pre-SINQ (200 rows) & 0.000 & 1.98$\times$ & 1.77$\times$ & 1.13$\times$ & 2.57$\times$ & 26/30 \\
+\bottomrule
+\end{tabular}
+\end{table}

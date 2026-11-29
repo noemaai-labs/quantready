@@ -1,0 +1,86 @@
+[
+ {
+  "model": "Qwen/Qwen3-1.7B-Base",
+  "total": 1720574976,
+  "embedding": 311164928,
+  "decoder_linear": 1409286144,
+  "trained_through_formats": 1409286144,
+  "decoder_linear_not_reached": 0,
+  "tensors_not_reached": [],
+  "linear_attention": 0,
+  "full_attention": 352321536,
+  "mlp": 1056964608,
+  "layers_linear_attention": 0,
+  "layers_full_attention": 28,
+  "tied_embeddings": true
+ },
+ {
+  "model": "Qwen/Qwen3-8B-Base",
+  "total": 8190735360,
+  "embedding": 1244659712,
+  "decoder_linear": 6945767424,
+  "trained_through_formats": 6945767424,
+  "decoder_linear_not_reached": 0,
+  "tensors_not_reached": [],
+  "linear_attention": 0,
+  "full_attention": 1509949440,
+  "mlp": 5435817984,
+  "layers_linear_attention": 0,
+  "layers_full_attention": 36,
+  "tied_embeddings": false
+ },
+ {
+  "model": "Qwen/Qwen3.5-0.8B-Base",
+  "total": 752393024,
+  "embedding": 254279680,
+  "decoder_linear": 497614848,
+  "trained_through_formats": 497025024,
+  "decoder_linear_not_reached": 589824,
+  "tensors_not_reached": [
+   "linear_attn.in_proj_a.weight",
+   "linear_attn.in_proj_b.weight"
+  ],
+  "linear_attention": 189333504,
+  "full_attention": 44040192,
+  "mlp": 264241152,
+  "layers_linear_attention": 18,
+  "layers_full_attention": 6,
+  "tied_embeddings": true
+ },
+ {
+  "model": "Qwen/Qwen3.5-2B-Base",
+  "total": 1881825088,
+  "embedding": 508559360,
+  "decoder_linear": 1372717056,
+  "trained_through_formats": 1371537408,
+  "decoder_linear_not_reached": 1179648,
+  "tensors_not_reached": [
+   "linear_attn.in_proj_a.weight",
+   "linear_attn.in_proj_b.weight"
+  ],
+  "linear_attention": 378667008,
+  "full_attention": 88080384,
+  "mlp": 905969664,
+  "layers_linear_attention": 18,
+  "layers_full_attention": 6,
+  "tied_embeddings": true
+ },
+ {
+  "model": "Qwen/Qwen3.5-4B-Base",
+  "total": 4205751296,
+  "embedding": 635699200,
+  "decoder_linear": 3569090560,
+  "trained_through_formats": 3565158400,
+  "decoder_linear_not_reached": 3932160,
+  "tensors_not_reached": [
+   "linear_attn.in_proj_a.weight",
+   "linear_attn.in_proj_b.weight"
+  ],
+  "linear_attention": 1010565120,
+  "full_attention": 293601280,
+  "mlp": 2264924160,
+  "layers_linear_attention": 24,
+  "layers_full_attention": 8,
+  "tied_embeddings": true
+ }
+]

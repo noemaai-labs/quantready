@@ -1,0 +1,50 @@
+{
+ "note": "Cloud compute for the whole study, summed by instance type from the spending ledgers (Lambda for the drift-paying rounds, AWS for the zero-drift rounds); total_usd also counts storage, public IPv4 and manual charges.",
+ "by_type": {
+  "gpu_1x_a100_sxm4": {
+   "hours": 182.14924385607245,
+   "usd": 362.476995273584
+  },
+  "gpu_1x_gh200": {
+   "hours": 16.700296911795935,
+   "usd": 38.24367992801269
+  },
+  "gpu_4x_h100_sxm5": {
+   "hours": 7.91329043938054,
+   "usd": 129.46143158826564
+  },
+  "gpu_1x_h100_sxm5": {
+   "hours": 46.477561154498,
+   "usd": 199.3887373527964
+  },
+  "gpu_1x_a10": {
+   "hours": 3.622234898474481,
+   "usd": 4.672683019032081
+  },
+  "gpu_1x_h100_pcie": {
+   "hours": 22.078109233313135,
+   "usd": 72.63697937760023
+  },
+  "gpu_8x_a100_80gb_sxm4": {
+   "hours": 12.350900151398447,
+   "usd": 275.6720913792133
+  },
+  "g6e.4xlarge": {
+   "hours": 122.76167939311928,
+   "usd": 368.80554769998463
+  },
+  "g6e.2xlarge": {
+   "hours": 36.72415834188462,
+   "usd": 82.33850093517265
+  },
+  "g6e.xlarge": {
+   "hours": 138.4716547420952,
+   "usd": 257.6957494750392
+  },
+  "g6e.8xlarge": {
+   "hours": 0.24122233953740863,
+   "usd": 1.0923898379355272
+  }
+ },
+ "total_usd": 1801.6366438802715
+}

@@ -1,0 +1,43 @@
+\begin{table}[t]
+\centering
+\caption{The weight anchor ($\lambda=50$) across models: $E_f$ on WikiText-2 for llama.cpp and on FineWeb-Edu for
+bitsandbytes NF4 and MLX 3-bit; bold where the prepared checkpoint is closer to the original than the
+original's own quant. At 1.7B both prepared runs use 8-bit AdamW; at 4B the unanchored run used 8-bit and the
+anchored run 32-bit AdamW states. $^\ast$ Added after the main runs.}
+\label{tab:anchor-scale}
+\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{lccccccccccc}
+\toprule
+ & & \multicolumn{4}{c}{llama.cpp, plain} & \multicolumn{4}{c}{llama.cpp, imatrix} & \multicolumn{2}{c}{Data-free} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}\cmidrule(lr){11-12}
+Variant & Drift & Q4\_K\_M & Q4\_0 & Q3\_K\_M & Q2\_K & Q4\_K\_M & IQ4\_XS & IQ3\_XXS & Q2\_K & NF4 & MLX 3b \\
+\midrule
+\multicolumn{12}{l}{\emph{Qwen3 0.6B}} \\
+Original & 0.000 & 0.087 & 0.160 & 0.329 & 1.885 & 0.052 & 0.074 & 0.490 & 0.614 & 0.152 & 1.124 \\
+\method{} & 0.022 & \textbf{0.078} & \textbf{0.105} & \textbf{0.195} & \textbf{0.761} & 0.060 & 0.075 & \textbf{0.374} & \textbf{0.436} & \textbf{0.088} & \textbf{0.399} \\
+\quad + anchor & 0.011 & \textbf{0.074} & \textbf{0.104} & \textbf{0.208} & \textbf{0.825} & 0.054 & \textbf{0.069} & \textbf{0.391} & \textbf{0.451} & \textbf{0.088} & \textbf{0.443} \\
+\midrule
+\multicolumn{12}{l}{\emph{Qwen3 1.7B}} \\
+Original & 0.000 & 0.062 & 0.156 & 0.290 & 1.524 & 0.033 & 0.046 & 0.277 & 0.406 & 0.100 & 0.964 \\
+\method{} & 0.022 & 0.065 & \textbf{0.088} & \textbf{0.179} & \textbf{0.583} & 0.048 & 0.056 & \textbf{0.248} & \textbf{0.278} & \textbf{0.064} & \textbf{0.293} \\
+\quad + anchor & 0.011 & \textbf{0.058} & \textbf{0.081} & \textbf{0.187} & \textbf{0.665} & 0.038 & 0.048 & \textbf{0.251} & \textbf{0.277} & \textbf{0.060} & \textbf{0.331} \\
+\midrule
+\multicolumn{12}{l}{\emph{Qwen3 4B}} \\
+Original & 0.000 & 0.043 & 0.072 & 0.154 & 0.648 & 0.029 & 0.038 & 0.214 & 0.314 & 0.060 & 0.488 \\
+\method{} & 0.033 & 0.060 & 0.074 & \textbf{0.121} & \textbf{0.388} & 0.055 & 0.059 & \textbf{0.190} & \textbf{0.260} & \textbf{0.051} & \textbf{0.221} \\
+\quad + anchor & 0.015 & 0.044 & \textbf{0.059} & \textbf{0.112} & \textbf{0.421} & 0.039 & 0.043 & \textbf{0.191} & \textbf{0.261} & \textbf{0.041} & \textbf{0.236} \\
+\midrule
+\multicolumn{12}{l}{\emph{Qwen3 8B}} \\
+Original & 0.000 & 0.044 & 0.106 & 0.160 & 0.741 & 0.029 & 0.033 & 0.156 & 0.292 & 0.074 & 0.858 \\
+\method{} & 0.035 & 0.062 & \textbf{0.071} & \textbf{0.115} & \textbf{0.401} & 0.052 & 0.055 & \textbf{0.150} & \textbf{0.212} & \textbf{0.050} & \textbf{0.197} \\
+\quad + anchor & 0.016 & 0.046 & \textbf{0.057} & \textbf{0.104} & \textbf{0.407} & 0.035 & 0.039 & \textbf{0.142} & \textbf{0.207} & \textbf{0.041} & \textbf{0.213} \\
+\quad + anchor, $\lambda=200^\ast$ & 0.007 & \textbf{0.038} & \textbf{0.052} & \textbf{0.106} & \textbf{0.444} & \textbf{0.027} & \textbf{0.032} & \textbf{0.135} & \textbf{0.208} & \textbf{0.039} & \textbf{0.252} \\
+\midrule
+\multicolumn{12}{l}{\emph{Gemma 3 1B}} \\
+Original & 0.000 & 0.090 & 0.262 & 0.195 & 0.408 & 0.057 & 0.104 & 0.226 & 0.266 & 0.226 & 1.580 \\
+\method{} & 0.074 & 0.116 & \textbf{0.174} & \textbf{0.167} & \textbf{0.249} & 0.102 & 0.124 & \textbf{0.196} & \textbf{0.206} & \textbf{0.140} & \textbf{0.481} \\
+\quad + anchor & 0.039 & 0.093 & \textbf{0.171} & \textbf{0.152} & \textbf{0.254} & 0.077 & \textbf{0.104} & \textbf{0.192} & \textbf{0.203} & \textbf{0.136} & \textbf{0.547} \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,88 @@
+{
+ "fp": {
+  "wiki_ppl": 38.22881827885887,
+  "kl": 0.034689859176675476
+ },
+ "configs": {
+  "native: q4_0 row g32": {
+   "wiki_ppl": 38.41013121367706,
+   "kl": 0.13585716734329858
+  },
+  "membership: q4_0 col g32": {
+   "wiki_ppl": 38.828277229469336,
+   "kl": 0.1411030019323031
+  },
+  "membership: q4_0 tile4x8 g32": {
+   "wiki_ppl": 38.393483842792065,
+   "kl": 0.15072321891784668
+  },
+  "membership: q4_0 tile8x4 g32": {
+   "wiki_ppl": 39.6622690214732,
+   "kl": 0.1650948921839396
+  },
+  "membership: q4_0 stride g32": {
+   "wiki_ppl": 41.88537274309318,
+   "kl": 0.16458345701297125
+  },
+  "membership: q4_0 colperm_act g32": {
+   "wiki_ppl": 40.86065212582707,
+   "kl": 0.14633984615405402
+  },
+  "membership: q4_0 colperm_rand g32": {
+   "wiki_ppl": 42.83508029349282,
+   "kl": 0.1546010101834933
+  },
+  "membership: q4_0 randperm g32": {
+   "wiki_ppl": 39.908637767192324,
+   "kl": 0.1821708008646965
+  },
+  "group size: q4_0 row g64": {
+   "wiki_ppl": 39.17744458396879,
+   "kl": 0.1557447835803032
+  },
+  "group size: q4_0 row g128": {
+   "wiki_ppl": 40.25182760319376,
+   "kl": 0.18037522584199905
+  },
+  "function: asym row g32": {
+   "wiki_ppl": 39.33373765406312,
+   "kl": 0.12517747655510902
+  },
+  "function: affine row g32": {
+   "wiki_ppl": 40.029838807249575,
+   "kl": 0.12926838174462318
+  },
+  "function: sym row g32": {
+   "wiki_ppl": 40.32617834140398,
+   "kl": 0.17776555567979813
+  },
+  "function: nf4 row g32": {
+   "wiki_ppl": 39.34192639500039,
+   "kl": 0.12374057869116466
+  },
+  "realistic: affine g64 (MLX-style)": {
+   "wiki_ppl": 39.543362614468734,
+   "kl": 0.15309699873129526
+  },
+  "realistic: nf4 g64 (bitsandbytes-style)": {
+   "wiki_ppl": 39.75616272939343,
+   "kl": 0.1349281445145607
+  },
+  "realistic: asym g128 RTN": {
+   "wiki_ppl": 39.44858617952601,
+   "kl": 0.1727422227462133
+  },
+  "realistic: AWQ-style asym g128": {
+   "wiki_ppl": 40.898839385551284,
+   "kl": 0.13979059706131616
+  },
+  "realistic: GPTQ asym g128": {
+   "wiki_ppl": 39.89630226684313,
+   "kl": 0.1466292068362236
+  },
+  "realistic: GPTQ asym g128 act-order": {
+   "wiki_ppl": 39.88925403243308,
+   "kl": 0.1292924309770266
+  }
+ }
+}

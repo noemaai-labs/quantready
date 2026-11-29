@@ -1,0 +1,37 @@
+\begin{table}[t]
+\centering
+\caption{Numerical controls (KL in nats). Each row is one execution configuration, scored against three references on
+the 24 held-out FineWeb-Edu windows of the library harness and against two on WikiText-2 windows and positions that
+match llama-perplexity's: the library harness's published reference (bf16 weights under bf16 autocast, log-probabilities
+stored in bf16), the same reference with log-probabilities kept in fp32, and a forward pass in fp32 throughout. The
+lower block gives the drift of retrained 1.7B checkpoints, which are stored in fp32, under the published path, with the
+weights rounded to bf16 as a bf16 release stores them, and in fp32.}
+\label{tab:numerics}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccccc}
+\toprule
+ & \multicolumn{3}{c}{Web text, reference} & \multicolumn{2}{c}{WikiText-2, reference} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Configuration & published & bf16 & fp32 & bf16 & fp32 \\
+\midrule
+\multicolumn{6}{l}{\emph{Original Qwen3-1.7B scored against itself}} \\
+bf16 weights, bf16 autocast (the reference path) & 0.00001 & 0 & 0.00179 & 0 & 0.00100 \\
+\quad saved in bf16 and reloaded & 0.00001 & 0 & 0.00179 & 0 & 0.00100 \\
+\quad batch of 1 instead of 4 & 0.00157 & 0.00157 & 0.00181 & 0.00151 & 0.00101 \\
+fp32 weights, bf16 autocast (published drift, HQQ and MLX path) & 0.00213 & 0.00212 & 0.00093 & 0.00148 & 0.00087 \\
+fp32 weights, fp32 arithmetic & 0.00163 & 0.00162 & 0 & 0.00100 & 0 \\
+\midrule
+\multicolumn{6}{l}{\emph{Drift of retrained checkpoints}} \\
+\method{}, no anchor, published path & 0.01697 & 0.01696 & 0.01681 & 0.02020 & 0.01913 \\
+\method{}, no anchor, bf16 release & 0.01700 & 0.01700 & 0.01706 & 0.02024 & 0.01918 \\
+\method{}, no anchor, fp32 & 0.01655 & 0.01654 & 0.01642 & 0.01979 & 0.01870 \\
+\method{}, $\lambda=50$, published path & 0.00816 & 0.00815 & 0.00789 & 0.01150 & 0.01046 \\
+\method{}, $\lambda=50$, bf16 release & 0.00826 & 0.00826 & 0.00817 & 0.01150 & 0.01049 \\
+\method{}, $\lambda=50$, fp32 & 0.00781 & 0.00780 & 0.00749 & 0.01108 & 0.01004 \\
+noise, $\lambda=100$, published path & 0.00827 & 0.00827 & 0.00787 & 0.01286 & 0.01187 \\
+noise, $\lambda=100$, bf16 release & 0.00831 & 0.00830 & 0.00821 & 0.01291 & 0.01196 \\
+noise, $\lambda=100$, fp32 & 0.00794 & 0.00793 & 0.00753 & 0.01261 & 0.01162 \\
+\bottomrule
+\end{tabular}
+\end{table}

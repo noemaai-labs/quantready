@@ -1,0 +1,39 @@
+\begin{table*}[t]
+\centering
+\caption{Zero-drift preparation of Qwen3-1.7B: the pilot recipe, the realistic format distribution and each proposed
+change on top of it, two single-format controls, Pre-SINQ with its documented calibration, and the drift-spending
+second stage. Advantage over the original's own exports (geometric mean, with a 95\% paired bootstrap interval for all
+30 exporters) and the number of exporters improved, every run scored against the original on the same GPU type.
+``Outside'' covers the 18 exporters whose
+rule never appears in the realistic training formats (i-quants, plain 3- and 2-bit k-quants, every
+importance-matrix format, bitsandbytes FP4).}
+\label{tab:zd-ablation}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccccccc}
+\toprule
+Run & Change & Drift & All 30 & 4-bit & $\le$3-bit & imatrix & Outside & Libraries & Improved \\
+\midrule
+Pilot recipe & 63 formats, seed 0 & 0.0001 & 1.58$\times$ [1.56, 1.60] & 1.62$\times$ & 1.57$\times$ & 1.19$\times$ & 1.49$\times$ & 1.81$\times$ & 30/30 \\
+Pilot recipe & 63 formats, seed 1 & 0.0001 & 1.58$\times$ [1.56, 1.60] & 1.61$\times$ & 1.57$\times$ & 1.19$\times$ & 1.49$\times$ & 1.81$\times$ & 30/30 \\
+Realistic formats & row formats and k-quants & 0.0001 & 1.56$\times$ [1.54, 1.58] & 1.57$\times$ & 1.58$\times$ & 1.18$\times$ & 1.46$\times$ & 1.81$\times$ & 30/30 \\
++ scale gradient & gradient through block scales & 0.0001 & 1.70$\times$ [1.67, 1.72] & 1.76$\times$ & 1.67$\times$ & 1.22$\times$ & 1.57$\times$ & 2.06$\times$ & 30/30 \\
++ AWQ start & activation-aware initial factors & 0.0001 & 1.79$\times$ [1.74, 1.83] & 1.85$\times$ & 1.75$\times$ & 1.16$\times$ & 1.62$\times$ & 2.05$\times$ & 29/30 \\
++ value/output & fourth rescaling family & 0.0001 & 1.56$\times$ [1.54, 1.58] & 1.59$\times$ & 1.55$\times$ & 1.17$\times$ & 1.46$\times$ & 1.81$\times$ & 30/30 \\
++ imatrix k-quants & importance-weighted Q4\_K & 0.0001 & 1.55$\times$ [1.53, 1.57] & 1.57$\times$ & 1.56$\times$ & 1.18$\times$ & 1.45$\times$ & 1.78$\times$ & 30/30 \\
++ channel order & MLP channels sorted after folding & 0.0001 & 1.58$\times$ [1.56, 1.60] & 1.63$\times$ & 1.55$\times$ & 1.20$\times$ & 1.51$\times$ & 1.76$\times$ & 30/30 \\
++ wide, DRO & bounds $[1/16, 16]$, worst family & 0.0001 & 1.94$\times$ [1.90, 1.97] & 2.03$\times$ & 1.87$\times$ & 1.25$\times$ & 1.73$\times$ & 2.30$\times$ & 30/30 \\
++ fp32 teacher & teacher on the student's path & 0.0001 & 1.56$\times$ [1.54, 1.58] & 1.57$\times$ & 1.58$\times$ & 1.18$\times$ & 1.46$\times$ & 1.75$\times$ & 30/30 \\
+Q4\_K only & one format (control) & 0.0001 & 1.68$\times$ [1.66, 1.70] & 1.75$\times$ & 1.64$\times$ & 1.22$\times$ & 1.56$\times$ & 1.93$\times$ & 30/30 \\
+Q4\_0 only & one format (control) & 0.0001 & 1.64$\times$ [1.62, 1.66] & 1.67$\times$ & 1.62$\times$ & 1.20$\times$ & 1.50$\times$ & 1.81$\times$ & 30/30 \\
++ gentle AWQ start & AWQ exponent 0.25, 63 formats & 0.0001 & 1.79$\times$ [1.75, 1.82] & 1.86$\times$ & 1.74$\times$ & 1.21$\times$ & 1.62$\times$ & 2.07$\times$ & 30/30 \\
++ scale gradient & on the 63-format distribution & 0.0001 & 1.61$\times$ [1.59, 1.63] & 1.65$\times$ & 1.61$\times$ & 1.20$\times$ & 1.50$\times$ & 1.88$\times$ & 30/30 \\
++ both & scale gradient and gentle start & 0.0001 & 1.96$\times$ [1.92, 1.99] & 2.05$\times$ & 1.90$\times$ & 1.29$\times$ & 1.75$\times$ & 2.31$\times$ & 30/30 \\
+Combined & scale gradient, wide bounds, DRO & 0.0001 & 2.00$\times$ [1.96, 2.04] & 2.14$\times$ & 1.90$\times$ & 1.29$\times$ & 1.77$\times$ & 2.53$\times$ & 30/30 \\
+Combined & the same, 63 formats & 0.0001 & 1.86$\times$ [1.83, 1.89] & 1.96$\times$ & 1.80$\times$ & 1.24$\times$ & 1.67$\times$ & 2.28$\times$ & 30/30 \\
+All three & realistic formats & 0.0001 & 2.12$\times$ [2.06, 2.17] & 2.29$\times$ & 1.99$\times$ & 1.30$\times$ & 1.86$\times$ & 2.75$\times$ & 30/30 \\
+All three & 63 formats & 0.0001 & 2.07$\times$ [2.02, 2.12] & 2.23$\times$ & 1.96$\times$ & 1.29$\times$ & 1.82$\times$ & 2.62$\times$ & 30/30 \\
+\zd{}+ & low-bit second stage, anchored & 0.0086 & 1.73$\times$ [1.69, 1.76] & 1.81$\times$ & 1.93$\times$ & 1.23$\times$ & 1.63$\times$ & 2.54$\times$ & 27/30 \\
+\bottomrule
+\end{tabular}
+\end{table*}

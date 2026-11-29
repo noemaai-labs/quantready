@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering
+\caption{Which training axis buys which robustness (Qwen3-0.6B, 1{,}500 steps, no unquantized steps).
+Geometric-mean advantage over the original model on emulated formats grouped by what differs from Q4\_0 with
+row groups of 32; drift is the unquantized model's divergence. The best arm per row is in bold. Q4\_0-only
+training is worse than the original outside Q4\_0; the arms that vary group size and quantizer function stay
+ahead of the original in every category, including groupings (strided, permuted) and a quantizer (symmetric)
+they never saw.}
+\label{tab:factorial}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+Format change & Q4\_0 only & Membership & Size + function & All axes & Noise & Bit widths \\
+\midrule
+Native Q4\_0 & \textbf{2.24$\times$} & 1.83$\times$ & 1.59$\times$ & 1.51$\times$ & 1.20$\times$ & 1.65$\times$ \\
+Which weights share a scale & 0.93$\times$ & 1.34$\times$ & 1.22$\times$ & \textbf{1.36$\times$} & 1.23$\times$ & 1.24$\times$ \\
+Group size & 1.46$\times$ & 1.53$\times$ & \textbf{1.91$\times$} & 1.81$\times$ & 1.37$\times$ & 1.51$\times$ \\
+Quantizer function & 0.87$\times$ & 1.09$\times$ & \textbf{1.37$\times$} & 1.35$\times$ & 1.20$\times$ & 1.16$\times$ \\
+Realistic exporters & 0.80$\times$ & 1.01$\times$ & \textbf{1.31$\times$} & 1.29$\times$ & 1.20$\times$ & 1.12$\times$ \\
+\midrule
+Drift & 0.101 & 0.063 & 0.058 & 0.054 & 0.051 & 0.036 \\
+\bottomrule
+\end{tabular}
+\end{table}

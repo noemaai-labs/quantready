@@ -1,0 +1,27 @@
+\begin{table}[t]
+\centering
+\caption{Gemma~3 QAT checkpoints (trained for Q4\_0) against the original models through llama.cpp. Each
+entry is $E_f$, the KL divergence from the original bf16 model on WikiText-2 (lower is better); the better of
+original and QAT in each format is in bold. ``Self'' is the QAT checkpoint's error measured against its own
+bf16 weights, i.e.\ the error quantization alone adds.}
+\label{tab:gemma-lockin}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{3}{c}{Gemma 3 1B-it} & \multicolumn{3}{c}{Gemma 3 4B-it} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Format & Original & QAT & QAT self & Original & QAT & QAT self \\
+\midrule
+BF16 & 0.000 & 0.138 & 0.000 & 0.000 & 0.066 & 0.000 \\
+Q8\_0 & \textbf{0.004} & 0.140 & 0.002 & \textbf{0.004} & 0.068 & 0.002 \\
+Q5\_K\_M & \textbf{0.054} & 0.160 & 0.027 & \textbf{0.056} & 0.094 & 0.032 \\
+Q4\_K\_M & \textbf{0.090} & 0.204 & 0.045 & \textbf{0.147} & 0.155 & 0.090 \\
+Q4\_K\_S & \textbf{0.112} & 0.221 & 0.060 & \textbf{0.168} & 0.170 & 0.106 \\
+Q4\_1 & \textbf{0.229} & 0.266 & 0.119 & 0.211 & \textbf{0.200} & 0.134 \\
+Q4\_0 & 0.262 & \textbf{0.068} & 0.145 & 0.222 & \textbf{0.111} & 0.127 \\
+IQ4\_NL & \textbf{0.159} & 0.230 & 0.086 & 0.170 & \textbf{0.164} & 0.105 \\
+IQ4\_XS & \textbf{0.156} & 0.232 & 0.087 & 0.170 & \textbf{0.165} & 0.108 \\
+Q3\_K\_M & 0.195 & \textbf{0.189} & 0.108 & 0.369 & \textbf{0.315} & 0.245 \\
+\bottomrule
+\end{tabular}
+\end{table}

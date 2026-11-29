@@ -1,0 +1,27 @@
+\begin{table}[t]
+\centering
+\caption{Gemma~4 Q4\_0 QAT checkpoints, published unquantized, against the original models through llama.cpp on the
+pinned build (100 WikiText-2 windows). Each entry is $E_f$ against the original bf16 model (lower is better), the
+better of original and QAT in bold; ``self'' is the QAT checkpoint's error against its own bf16 weights.}
+\label{tab:gemma4-lockin}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{3}{c}{Gemma 4 E2B-it} & \multicolumn{3}{c}{Gemma 4 E4B-it} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Format & Original & QAT & QAT self & Original & QAT & QAT self \\
+\midrule
+BF16 & 0.000 & 0.292 & 0.000 & 0.000 & 0.200 & 0.000 \\
+Q8\_0 & \textbf{0.008} & 0.293 & 0.002 & \textbf{0.005} & 0.202 & 0.001 \\
+Q5\_K\_M & \textbf{0.110} & 0.322 & 0.024 & \textbf{0.086} & 0.218 & 0.018 \\
+Q4\_K\_M & 0.366 & \textbf{0.340} & 0.047 & 0.283 & \textbf{0.230} & 0.034 \\
+Q4\_K\_S & 0.384 & \textbf{0.347} & 0.055 & 0.301 & \textbf{0.237} & 0.043 \\
+Q4\_1 & 0.564 & \textbf{0.411} & 0.115 & 0.431 & \textbf{0.285} & 0.089 \\
+Q4\_0 & 0.789 & \textbf{0.329} & 0.050 & 0.448 & \textbf{0.239} & 0.038 \\
+IQ4\_NL & \textbf{0.312} & 0.399 & 0.087 & \textbf{0.261} & 0.271 & 0.070 \\
+IQ4\_XS & \textbf{0.307} & 0.404 & 0.088 & \textbf{0.259} & 0.272 & 0.073 \\
+Q3\_K\_M & 1.111 & \textbf{0.666} & 0.304 & 1.230 & \textbf{0.411} & 0.213 \\
+Q2\_K & 3.904 & \textbf{2.605} & 2.082 & 7.103 & \textbf{1.903} & 1.561 \\
+\bottomrule
+\end{tabular}
+\end{table}

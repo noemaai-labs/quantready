@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\caption{Qwen3-4B with the same optimizer, hardware and build for all three runs: geometric-mean advantage over
+the original, with 95\% paired-bootstrap intervals, across the 21 llama.cpp formats below 8 bits and across its
+4-bit types alone; the unseen exporters, regressions and largest excess KL cover the 30-exporter roster as in
+Table~\ref{tab:matched}. The $\lambda=200$ run tests a configuration frozen before it was trained.}
+\label{tab:r4}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccccc}
+\toprule
+Training & Drift & llama.cpp below 8 bits & llama.cpp 4-bit & Unseen & Regressions & Max excess \\
+\midrule
+\method{} & 0.028 & 0.97$\times$ [0.94, 1.00] & 0.84$\times$ [0.80, 0.87] & 1.00$\times$ & 10 & 0.027 \\
+\quad + anchor, $\lambda=50$ & 0.012 & 1.14$\times$ [1.12, 1.16] & 1.08$\times$ [1.05, 1.12] & 1.17$\times$ & 5 & 0.011 \\
+\quad + anchor, $\lambda=200$ & 0.006 & 1.19$\times$ [1.18, 1.21] & 1.18$\times$ [1.16, 1.20] & 1.21$\times$ & 4 & 0.005 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering
+\caption{What training through formats reaches in Qwen3 and Qwen3.5 (text model only; vision tower and
+multi-token-prediction head excluded): parameters; the share in the input embedding table, which is tied to the output
+head except where marked $\dagger$, in which case the column counts the embedding and the separate output head of the
+same size together (for Qwen3-8B, about 7.6\% each); no training format quantizes these, but llama.cpp and MLX do; the share in the decoder's linear
+layers, which every exporter quantizes, the number of linear-attention and full-attention layers, the linear-attention
+share of the decoder's linear weights, and how much of them the training formats reach. The only decoder weights not
+reached are the 16- or 32-row gate projections of the linear-attention layers (\texttt{in\_proj\_a},
+\texttt{in\_proj\_b}), whose row count of 16 or 32 is not divisible by 128.}
+\label{tab:qwen35-coverage}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccccc}
+\toprule
+Model & Params (B) & Embedding (+head$^\dagger$) & Decoder linear & Layers (lin./full) & Linear attention & Reached & Not reached \\
+\midrule
+Qwen3 1.7B & 1.72 & 18\% & 82\% & 0/28 & -- & 100.00\% & -- \\
+Qwen3 8B & 8.19 & 15\%$^\dagger$ & 85\% & 0/36 & -- & 100.00\% & -- \\
+Qwen3.5 0.8B & 0.75 & 34\% & 66\% & 18/6 & 38\% & 99.88\% & 0.6M \\
+Qwen3.5 2B & 1.88 & 27\% & 73\% & 18/6 & 28\% & 99.91\% & 1.2M \\
+Qwen3.5 4B & 4.21 & 15\% & 85\% & 24/8 & 28\% & 99.89\% & 3.9M \\
+\bottomrule
+\end{tabular}
+\end{table}

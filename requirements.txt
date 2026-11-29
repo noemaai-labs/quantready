@@ -1,0 +1,18 @@
+# The evaluation environment of the paper. Install the build of torch that matches your GPU first.
+torch>=2.7
+transformers==5.20.2
+safetensors
+huggingface_hub
+accelerate
+datasets
+sentencepiece
+numpy
+# library exporters
+bitsandbytes==0.50.2
+hqq==0.2.8
+mlx[cpu]==0.32.4
+# instruction following and multiple-choice accuracy
+lm_eval[api,ifeval]==0.4.13
+# tables and figures
+matplotlib
+pyarrow

@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\caption{Anchored \method{} on the Qwen3.5 base models, whose layers mix linear and full attention, with the
+configuration fixed before any Qwen3.5 result ($\lambda = 200$, as in the 8B confirmation), scored against each
+original on the 30-exporter roster: drift, geometric-mean advantage in llama.cpp without and with an importance matrix
+and through the data-free libraries, over the unseen exporters with its paired 95\% interval and overall, the number
+of exporters that regress and the worst one.}
+\label{tab:qwen35}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccccccll}
+\toprule
+Size & Drift & Plain & Imatrix & Libraries & Unseen & All & Regressions & Worst \\
+\midrule
+0.8B & 0.0079 & 0.97$\times$ & 1.11$\times$ & 1.33$\times$ & 1.15$\times$ [1.14, 1.16] & 1.10$\times$ & 5/30 & 0.12$\times$ (Q8\_0) \\
+2B & 0.0071 & 0.92$\times$ & 1.01$\times$ & 1.20$\times$ & 1.08$\times$ [1.07, 1.09] & 1.02$\times$ & 8/30 & 0.11$\times$ (Q8\_0) \\
+4B & 0.0080 & 0.76$\times$ & 0.92$\times$ & 1.08$\times$ & 0.95$\times$ [0.94, 0.97] & 0.89$\times$ & 15/30 & 0.07$\times$ (Q8\_0) \\
+\bottomrule
+\end{tabular}
+\end{table}

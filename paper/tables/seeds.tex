@@ -1,0 +1,19 @@
+\begin{table}[h]
+\centering
+\caption{Variation over training seeds: mean $\pm$ standard deviation of drift and of the geometric-mean
+advantage over the original in each exporter group, on the exporters measured for every seed. At 1.7B the
+\method{} seeds use 8-bit AdamW, as does noise for seeds 1 and 2.}
+\label{tab:seeds}
+\small
+\begin{tabular}{llccccc}
+\toprule
+Model & Training & Seeds & Drift & Data-free libraries & llama.cpp plain & llama.cpp imatrix \\
+\midrule
+Qwen3 0.6B & \method{} & 3 & 0.022 $\pm$ 0.001 & 1.99 $\pm$ 0.01 & 1.62 $\pm$ 0.02 & 1.18 $\pm$ 0.01 \\
+ & Noise & 3 & 0.018 $\pm$ 0.001 & 1.59 $\pm$ 0.01 & 1.44 $\pm$ 0.01 & 1.20 $\pm$ 0.00 \\
+\midrule
+Qwen3 1.7B & \method{} & 3 & 0.022 $\pm$ 0.001 & 2.40 $\pm$ 0.04 & 1.68 $\pm$ 0.02 & 1.02 $\pm$ 0.01 \\
+ & Noise & 3 & 0.023 $\pm$ 0.002 & 2.03 $\pm$ 0.03 & 1.55 $\pm$ 0.03 & 1.02 $\pm$ 0.02 \\
+\bottomrule
+\end{tabular}
+\end{table}

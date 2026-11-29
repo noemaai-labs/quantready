@@ -1,0 +1,28 @@
+\begin{table}[t]
+\centering
+\caption{GPTQ deployments of the original Qwen3-1.7B and of the anchored \method{} checkpoint, both judged against
+the original on 48 held-out FineWeb-Edu windows. KL: the original's deployment / the prepared checkpoint's, and
+their ratio (bold where its 95\% paired-bootstrap interval lies above one). EAR: full-vocabulary EAR of the two
+deployments (bold where the paired interval of the difference favours the prepared checkpoint, italic where it
+favours the original). Bits per weight include each group's scale and zero point. Uniform GPTQ uses one width
+throughout; the SLQ columns use SLQ's allocation with its linear or Shapley sensitivity estimates, both at reduced
+cost (\S\ref{sec:slq}). The prepared checkpoint's own drift is 0.0083 nats (EAR 0.962).}
+\label{tab:slq}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{Uniform GPTQ} & \multicolumn{2}{c}{SLQ, linear estimates} & \multicolumn{2}{c}{SLQ, Shapley estimates} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Bits & KL & EAR & KL & EAR & KL & EAR \\
+\midrule
+2.75 & -- & -- & \textbf{2.006 / 1.063 (1.89$\times$)} & \textbf{.394 / .541} & \textbf{2.261 / 1.028 (2.20$\times$)} & \textbf{.346 / .569} \\
+3.25 & \textbf{0.542 / 0.316 (1.72$\times$)} & \textbf{.684 / .765} & \textbf{0.620 / 0.327 (1.90$\times$)} & \textbf{.670 / .759} & \textbf{0.589 / 0.434 (1.36$\times$)} & \textbf{.663 / .732} \\
+3.75 & -- & -- & \textbf{0.197 / 0.151 (1.31$\times$)} & \textbf{.820 / .845} & \textbf{0.227 / 0.184 (1.24$\times$)} & \textbf{.805 / .825} \\
+4.25 & \textbf{0.108 / 0.083 (1.30$\times$)} & \textbf{.870 / .885} & \textbf{0.118 / 0.076 (1.56$\times$)} & \textbf{.865 / .892} & \textbf{0.147 / 0.079 (1.87$\times$)} & \textbf{.852 / .889} \\
+4.75 & -- & -- & \textbf{0.051 / 0.041 (1.24$\times$)} & \textbf{.916 / .921} & \textbf{0.067 / 0.043 (1.55$\times$)} & \textbf{.902 / .919} \\
+5.25 & \textbf{0.038 / 0.029 (1.30$\times$)} & .934 / .934 & \textbf{0.040 / 0.025 (1.64$\times$)} & \textbf{.932 / .938} & \textbf{0.033 / 0.027 (1.22$\times$)} & \textbf{.928 / .936} \\
+6.25 & -- & -- & \textbf{0.022 / 0.014 (1.55$\times$)} & \emph{.960 / .954} & \textbf{0.016 / 0.012 (1.33$\times$)} & \textbf{.947 / .954} \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,167 @@
+{
+ "note": "Factor archives of every zero-drift run are kept privately; this file holds what the paper reports about them (sizes, hashes, and the distribution of the learned factors on Qwen3-1.7B).",
+ "archives": {
+  "q17_C1_q4k_only": {
+   "sha256": "322ded8d43f5479d1be0e70c50e59b854923ce26b332c87779dcc8c0f6f3b491",
+   "bytes": 1074782
+  },
+  "q17_C2_q40_only": {
+   "sha256": "0a87cd3bba5b026c652f9c299a7296a91ada29f8178ee5fb19a5fc55fe2e30a4",
+   "bytes": 1073339
+  },
+  "q17_F0_mixall_s1": {
+   "sha256": "10c5607e9dfba370c30e52bcc4cfc787aedd5ff8a88460bbbb43dc2c4f8566d0",
+   "bytes": 1074600
+  },
+  "q17_F1_real": {
+   "sha256": "8a1da71ac5663fea6f3c30375136b8253b642ac7a8135f6365b327bee11060a2",
+   "bytes": 1076740
+  },
+  "q17_F27": {
+   "sha256": "e32cf37b0e108a431855d8598d3fd09652e470bea88e84a5fdd9515c25d7f9af",
+   "bytes": 1083784
+  },
+  "q17_F2_scalegrad": {
+   "sha256": "7c337d046cfe3a6812e124f86704a56ee1de94ba2cda4471cac9fc72b9d6a7a5",
+   "bytes": 1082434
+  },
+  "q17_F3_awq": {
+   "sha256": "91e2221ad6f4a285f20b3e9ce0bc2ff2ff55951e4277a63c68e4451e7319b044",
+   "bytes": 1079783
+  },
+  "q17_F4_vo": {
+   "sha256": "e71fed8b43f1b28e851a690fa3480fda22cb865d01affdcadb8cdd837d623347",
+   "bytes": 1189702
+  },
+  "q17_F5_imat": {
+   "sha256": "637a0d066c1fdef9956216b82770baf882b7d9d0567bbc6ae63450862ca2976e",
+   "bytes": 1076735
+  },
+  "q17_F6_perm": {
+   "sha256": "ffb581495ee20e172d13c7c09d6da1a95260773792cab6f14efe027ef1b4b357",
+   "bytes": 1076763
+  },
+  "q17_F7_wide_dro": {
+   "sha256": "e947ae11a140dd05b9aa5519c20f556e274edec2a4567169e20db57c1161f0dd",
+   "bytes": 1065547
+  },
+  "q17_F8_stage2": {
+   "sha256": "7735ff4bdbb17e161bd90e8daa2b98ddca23f61723f79c37b59ffea9bf32fd4b",
+   "bytes": 1076003
+  },
+  "q17_F9_teacher32": {
+   "sha256": "b1c956857a76ba0f894afe1d8bfcb16656b71d2cc0334f942ed859f09515c017",
+   "bytes": 1076918
+  },
+  "q17_F_all": {
+   "sha256": "68afbd872eea17304253255d33d02cb4af15ec72b0196c569e016e453f1e105b",
+   "bytes": 1084441
+  },
+  "q17_M27": {
+   "sha256": "bde802dbde5d8ea187349ecefc9edc0ae597900c802fd4e7dd7e0a5c0062ff0b",
+   "bytes": 1084326
+  },
+  "q17_M_all": {
+   "sha256": "e5c395a884e7f69688809d3e7a753a14db68acfba481a57979e81b9a402611ab",
+   "bytes": 1084150
+  },
+  "q17_M_awq25": {
+   "sha256": "128c429bc003912cc2d6683c7809a8cf01465a32be24ff3be4a0f424088d5b25",
+   "bytes": 1078620
+  },
+  "q17_M_sg": {
+   "sha256": "e35e31930083e66d7999e6f816ac640b5bbd5a414ec40c3798395268633e804f",
+   "bytes": 1082860
+  },
+  "q17_M_sg_awq25": {
+   "sha256": "1b1895df6297d0096d8fc661cc2c9acc1c9e2dd71171da035e21801335782ce8",
+   "bytes": 1084858
+  },
+  "r10_gemma4_e2b_it_zd": {
+   "sha256": "36d62346a4c6e619b2af413e75140d07f60c773c83e791580e1eb2b7fd96aaba",
+   "bytes": 1676716
+  },
+  "r10_gemma4_e2b_zd": {
+   "sha256": "7ed784c449e7aedfc3e721afd6c5d8131c23f3c370da11c08059bb6842ddab8e",
+   "bytes": 1677617
+  },
+  "r10_granite41_3b_zd": {
+   "sha256": "3cd9f4f513ebbde165c897ad2e413f9cc97169e54a07897566963654763073fa",
+   "bytes": 2002728
+  },
+  "r10_mistral7b_v03_zd": {
+   "sha256": "8291a06c60b4507d4a6144f11b932ede698d082e09b2018fc67f4a55fef25f36",
+   "bytes": 2698375
+  },
+  "r10_olmo2_7b_zd": {
+   "sha256": "78bac25be8f4fda47c5a6ab5abc1d4590f1a1cbf91a49db5066e8351cfc41560",
+   "bytes": 1315921
+  },
+  "r10_olmo3_7b_zd": {
+   "sha256": "f90b71efc5f2230bfe4b1ab234af9df2e9ab8318bd6b555a00171c054fbaf63a",
+   "bytes": 1316327
+  },
+  "r10_qwen35_2b_zd": {
+   "sha256": "68981229e4887d9b1e73e1b7fa79939c29cb779bc7eeaccb12bded067b68942b",
+   "bytes": 928519
+  },
+  "r10_qwen3_8b_ps_zd": {
+   "sha256": "1993f8a90f33321b53599f9db86234799a2ccf92ba20b782633581942633949a",
+   "bytes": 2758402
+  },
+  "r10_qwen3_8b_zd": {
+   "sha256": "b5de8ec4a49df134a1f910f4ff4101d1b53da5a1c0bf1d02275d6162157a64c0",
+   "bytes": 2760311
+  },
+  "r10c_gemma3_1b_it_zd": {
+   "sha256": "a6a0f881393be8b8b49a0544dff52fed5a6184de82ae8996225813753781256e",
+   "bytes": 907774
+  },
+  "r10c_gemma3_1b_it_zdc": {
+   "sha256": "0e176f23312ca3d3a7a75c04cdc52009ce90c5a32a7fde950fc80e894265bcc2",
+   "bytes": 907119
+  },
+  "r10d_gemma4_e2b_it_zd": {
+   "sha256": "8bb8bc07f8f0908a1889b97b6d654654957ebd65285a006b35036e4249e65cb8",
+   "bytes": 1676756
+  },
+  "r10d_granite33_2b_zd": {
+   "sha256": "92531876f02c0e68def2771c001facdae7767ddc626a3ea5452f005d22d1ba05",
+   "bytes": 1848809
+  },
+  "r10f_gemma3_1b_zd": {
+   "sha256": "fbdcc335057722d5c58824a652b7b90936b698e0d80316bba3a661be443aca53",
+   "bytes": 907246
+  },
+  "r10f_granite33_2b_zd": {
+   "sha256": "3bc98249c6d2cb416624fdd31059dfc93a5b44c911d11a0e8a334c00728d6579",
+   "bytes": 1850356
+  },
+  "r10f_qwen25_15b_zd": {
+   "sha256": "b5ff92681cd70bda2e8ba0ff93be77e28bc7c7881cf09cb1747d7bf2cd5cdfce",
+   "bytes": 1271453
+  },
+  "r10f_smollm2_17b_zd": {
+   "sha256": "00b7c96be34fcdb4f4bb48c22c45ba66065c80f193d5f29e56874cdfa27f467d",
+   "bytes": 1111760
+  },
+  "r10f_smollm3_3b_zd": {
+   "sha256": "61bb335c65976b10e7690cf2e15ff8f338bbe764b7fbaccb8a6bf8f39a5aaa3a",
+   "bytes": 2043696
+  }
+ },
+ "magnitudes": {
+  "q17_F0_mixall_s1": {
+   "median": 0.08418114041259361,
+   "frac_above_log2": 0.0004952566964285714,
+   "frac_above_log4": 0.0,
+   "max": 1.0199283810683908
+  },
+  "q17_F_all": {
+   "median": 0.0866312410273643,
+   "frac_above_log2": 0.005855887276785714,
+   "frac_above_log4": 0.0004952566964285714,
+   "max": 2.6335391923083358
+  }
+ }
+}

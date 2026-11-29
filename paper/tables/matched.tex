@@ -1,0 +1,38 @@
+\begin{table}[t]
+\centering
+\caption{Matched controls at Qwen3-1.7B. Upper block: every arm has half of its steps unquantized, the weight
+anchor ($\lambda=50$), 8-bit AdamW and, per seed, the same data order; only the training perturbation differs.
+Lower block: unanchored versions, sequential MXINT QAT adapted from MF-QAT, Pre-SINQ and post-training
+interpolation of the unanchored
+\method{} checkpoint. Geometric-mean advantage over the original by tier and over the unseen exporters of the
+30-exporter roster (each tier pools llama.cpp exporters scored on WikiText-2 with library exporters scored on held-out
+web text; Table~\ref{tab:matched-drift} separates them); regressions count exporters where the prepared checkpoint is further from the original than
+the original's own export, and max excess is the largest such difference in KL. Mean $\pm$ standard deviation
+over seeds where there are several.}
+\label{tab:matched}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccccccc}
+\toprule
+Training & Seeds & Drift & 4 bits & 3 bits and below & Unseen & Regressions & Max excess \\
+\midrule
+\method{} & 3 & 0.010\,$\pm$\,0.000 & 1.57$\times$\,$\pm$\,0.01 & 1.64$\times$\,$\pm$\,0.01 & 1.38$\times$\,$\pm$\,0.01 & 5.0\,$\pm$\,0.0 & 0.008\,$\pm$\,0.000 \\
+size and function & 2 & 0.010\,$\pm$\,0.000 & 1.59$\times$\,$\pm$\,0.01 & 1.62$\times$\,$\pm$\,0.00 & 1.35$\times$\,$\pm$\,0.01 & 5.0\,$\pm$\,0.0 & 0.008\,$\pm$\,0.000 \\
+3/4-bit Q4\_0 & 2 & 0.009\,$\pm$\,0.000 & 1.45$\times$\,$\pm$\,0.00 & 1.41$\times$\,$\pm$\,0.00 & 1.29$\times$\,$\pm$\,0.00 & 5.0\,$\pm$\,0.0 & 0.007\,$\pm$\,0.001 \\
+Q4\_0-only & 2 & 0.009\,$\pm$\,0.001 & 1.36$\times$\,$\pm$\,0.02 & 1.22$\times$\,$\pm$\,0.00 & 1.16$\times$\,$\pm$\,0.02 & 6.5\,$\pm$\,0.7 & 0.008\,$\pm$\,0.001 \\
+moment-matched noise & 2 & 0.015\,$\pm$\,0.001 & 1.44$\times$\,$\pm$\,0.01 & 1.64$\times$\,$\pm$\,0.00 & 1.34$\times$\,$\pm$\,0.01 & 5.0\,$\pm$\,0.0 & 0.013\,$\pm$\,0.001 \\
+residual permutation & 1 & 0.015 & 1.43$\times$ & 1.63$\times$ & 1.34$\times$ & 5 & 0.013 \\
+MX (MXINT 2--8) & 1 & 0.007 & 1.35$\times$ & 1.30$\times$ & 1.24$\times$ & 6 & 0.005 \\
+asymmetric 4-bit only & 1 & 0.009 & 1.29$\times$ & 1.19$\times$ & 1.13$\times$ & 8 & 0.008 \\
+\midrule
+\method{}, no anchor & 1 & 0.019 & 1.48$\times$ & 1.68$\times$ & 1.33$\times$ & 5 & 0.017 \\
+Q4\_0-only, no anchor & 1 & 0.017 & 1.32$\times$ & 1.24$\times$ & 1.13$\times$ & 9 & 0.016 \\
+moment noise, no anchor & 1 & 0.025 & 1.37$\times$ & 1.69$\times$ & 1.29$\times$ & 6 & 0.022 \\
+seq.\ MXINT (MF-QAT) & 1 & 0.024 & 1.19$\times$ & 1.34$\times$ & 1.11$\times$ & 9 & 0.023 \\
+Pre-SINQ & 1 & 0.000 & 2.21$\times$ & 1.77$\times$ & 1.75$\times$ & 4 & 0.039 \\
+interp.\ $\alpha=0.25$ & 1 & 0.010 & 1.11$\times$ & 1.22$\times$ & 1.09$\times$ & 7 & 0.008 \\
+interp.\ $\alpha=0.5$ & 1 & 0.013 & 1.29$\times$ & 1.45$\times$ & 1.22$\times$ & 6 & 0.011 \\
+interp.\ $\alpha=0.75$ & 1 & 0.014 & 1.47$\times$ & 1.62$\times$ & 1.33$\times$ & 5 & 0.012 \\
+\bottomrule
+\end{tabular}
+\end{table}

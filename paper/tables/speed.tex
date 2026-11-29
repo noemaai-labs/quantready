@@ -1,0 +1,27 @@
+\begin{table}[t]
+\centering
+\caption{Size and speed of llama.cpp exports of Qwen3-8B on one H100 (llama-bench, 512-token prompt, 128 generated
+tokens, five repetitions), with KL to the original. The prepared checkpoint's exports have the same sizes and
+formats; its generation speed was measured for four of them.}
+\label{tab:speed}
+\footnotesize
+\begin{tabular}{lcccccc}
+\toprule
+ & & \multicolumn{3}{c}{Tokens per second} & \multicolumn{2}{c}{KL to the original} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}
+Export & GB & Prompt & Generation & Generation, prepared & Original & Prepared \\
+\midrule
+BF16 & 16.39 & 26{,}120 & 164 & 164 & 0.000 & 0.006 \\
+Q8\_0 & 8.71 & 11{,}577 & 217 & -- & 0.003 & 0.007 \\
+Q5\_K\_M & 5.85 & 9{,}731 & 243 & -- & 0.021 & 0.018 \\
+Q4\_K\_M & 5.03 & 10{,}034 & 253 & 254 & 0.047 & 0.037 \\
+Q4\_0 & 4.77 & 11{,}513 & 288 & 290 & 0.108 & 0.051 \\
+Q3\_K\_M & 4.12 & 8{,}777 & 264 & -- & 0.157 & 0.102 \\
+Q2\_K & 3.28 & 7{,}530 & 309 & -- & 0.700 & 0.495 \\
+Q4\_K\_M im. & 5.03 & 10{,}008 & 253 & -- & 0.028 & 0.026 \\
+IQ4\_XS im. & 4.56 & 11{,}688 & 301 & 302 & 0.032 & 0.031 \\
+IQ3\_M im. & 3.90 & 9{,}161 & 241 & -- & 0.083 & 0.076 \\
+IQ3\_XXS im. & 3.37 & 9{,}080 & 250 & -- & 0.152 & 0.128 \\
+\bottomrule
+\end{tabular}
+\end{table}

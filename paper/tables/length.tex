@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\caption{Unquantized steps and training length at Qwen3-0.6B ($E_f$ on WikiText-2; ``im.'' is with an
+importance matrix). Unquantized steps and a longer, decaying schedule both cut drift; past 6{,}000 steps
+quantization error keeps falling while drift stays where it was.}
+\label{tab:length}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+Variant & Drift & Q4\_K\_M & Q4\_0 & Q3\_K\_M & Q4\_K\_M im. & IQ4\_XS im. & Q3\_K\_M im. \\
+\midrule
+Original & 0.000 & 0.087 & 0.160 & 0.329 & 0.052 & 0.074 & 0.181 \\
+4-bit mix, 1{,}500 steps & 0.062 & 0.108 & 0.122 & 0.231 & 0.093 & 0.109 & 0.173 \\
+\quad + half of steps unquantized & 0.038 & 0.101 & 0.130 & 0.265 & 0.080 & 0.094 & 0.178 \\
+\quad + 6{,}000 cosine steps & 0.018 & 0.080 & 0.101 & 0.231 & 0.060 & 0.075 & -- \\
+\method{} (3+4-bit), 6{,}000 steps & 0.022 & 0.078 & 0.105 & 0.195 & 0.060 & 0.075 & 0.141 \\
+\method{}, 24{,}000 steps & 0.024 & 0.070 & 0.089 & 0.171 & 0.058 & 0.072 & 0.130 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,60 @@
+{
+ "name": "gemma-4-E2B-QuantReady",
+ "tag": "r10_gemma4_e2b_zd",
+ "llama_cpp_commit": "19ff817fb25e9a1b838b1d7f9f4325f7bf9779c4",
+ "original": "google/gemma-4-E2B",
+ "factors": "factors/gemma-4-E2B-QuantReady.npz",
+ "evaluated_checkpoint_sha256": {
+  "model.safetensors": "d0e070630d643a18bda648530c116875f1c566e8ab3e55f0c59e9c8baaf938f4"
+ },
+ "rebuilt_checkpoint_sha256": null,
+ "hash_matches": false,
+ "weight_statistic": {
+  "max_over_median": 24.374067306518555,
+  "tensor": "model.language_model.layers.30.mlp.down_proj"
+ },
+ "weight_statistic_recorded": {
+  "max_over_median": 24.374065399169922,
+  "tensor": "model.language_model.layers.30.mlp.down_proj"
+ },
+ "weight_statistic_relative_difference": 7.825320075154374e-08,
+ "verified": true,
+ "weights": {
+  "model-00001-of-00003.safetensors": "447e873a7ba9b80da8a71fa82fc6e9c304036c403156e13422aefef451eb970a",
+  "model-00002-of-00003.safetensors": "fe3fa86f9e18efa93b5056de72658c3cb520064004c3be2bc87b84ae1bbce31c",
+  "model-00003-of-00003.safetensors": "55703bbac00039278ac4869e4dd255cb1590226808cecd738ab8310806539c23"
+ },
+ "gguf": {
+  "Q8_0": {
+   "file": "gemma-4-E2B-QuantReady-Q8_0.gguf",
+   "bytes": 4947390880,
+   "evaluated_bytes": 4947390848,
+   "same_size": false,
+   "sha256": "967fda0831c8b6102f5aa45749cc78bfb70f40e44161a564632bd6a33bde4458"
+  },
+  "Q5_K_M": {
+   "file": "gemma-4-E2B-QuantReady-Q5_K_M.gguf",
+   "bytes": 3616685472,
+   "evaluated_bytes": 3616685440,
+   "same_size": false,
+   "sha256": "b74b05ccbd2e0dc00774131637c88991f43a163135f51b051739000860ea9766"
+  },
+  "Q4_K_M": {
+   "file": "gemma-4-E2B-QuantReady-Q4_K_M.gguf",
+   "bytes": 3416096160,
+   "evaluated_bytes": 3416096128,
+   "same_size": false,
+   "sha256": "d19089a46278a3f083c5a08ed281ed2aef0335f958e22ff45d127d6a34a56fd6"
+  },
+  "Q3_K_M": {
+   "file": "gemma-4-E2B-QuantReady-Q3_K_M.gguf",
+   "bytes": 3191935392,
+   "evaluated_bytes": 3191935360,
+   "same_size": false,
+   "sha256": "f289be5089a56cd4ee9f73be947c7f43b4c533b31e5bc760ae4efb7b22064b56"
+  },
+  "BF16_bytes": 9273504160,
+  "BF16_evaluated_bytes": 9273504128
+ },
+ "factor_archive_sha256": "7ed784c449e7aedfc3e721afd6c5d8131c23f3c370da11c08059bb6842ddab8e"
+}

@@ -1,0 +1,30 @@
+\begin{table}[t]
+\centering
+\caption{The 8B run with $\lambda=200$, retrained with the configuration frozen and evaluated against the
+original on one llama.cpp build: KL on 100 WikiText-2 windows, and the advantage with a 95\% paired-bootstrap
+interval on WikiText-2, on a fresh FineWeb-Edu region and with 2048-token windows (bold where the interval
+excludes parity). Library rows use 24 held-out FineWeb-Edu sequences.}
+\label{tab:confirm8b}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccccc}
+\toprule
+Exporter & $E_f$ original & $E_f$ $\lambda{=}200$ & Advantage, WikiText-2 & Fresh text & 2048-token windows \\
+\midrule
+Q8\_0 & 0.003 & 0.007 & 0.47 [0.45, 0.50] & 0.74 [0.63, 0.84] & -- \\
+Q5\_K\_M & 0.021 & 0.018 & \textbf{1.16 [1.10, 1.23]} & \textbf{1.40 [1.27, 1.51]} & -- \\
+Q4\_K\_M & 0.047 & 0.037 & \textbf{1.29 [1.21, 1.37]} & \textbf{1.33 [1.26, 1.40]} & \textbf{1.19 [1.14, 1.25]} \\
+Q4\_0 & 0.108 & 0.051 & \textbf{2.09 [2.04, 2.14]} & \textbf{2.39 [2.21, 2.58]} & \textbf{2.13 [2.00, 2.25]} \\
+IQ4\_XS & 0.076 & 0.040 & \textbf{1.88 [1.82, 1.94]} & \textbf{2.20 [2.05, 2.38]} & -- \\
+Q3\_K\_M & 0.157 & 0.102 & \textbf{1.55 [1.51, 1.59]} & \textbf{1.75 [1.68, 1.83]} & \textbf{1.57 [1.53, 1.60]} \\
+Q2\_K & 0.700 & 0.495 & \textbf{1.42 [1.38, 1.45]} & \textbf{1.23 [1.17, 1.28]} & \textbf{1.44 [1.38, 1.51]} \\
+Q4\_K\_M im. & 0.028 & 0.026 & \textbf{1.06 [1.04, 1.09]} & \textbf{1.21 [1.15, 1.27]} & \textbf{1.10 [1.06, 1.14]} \\
+IQ4\_XS im. & 0.032 & 0.031 & \textbf{1.05 [1.03, 1.07]} & \textbf{1.19 [1.15, 1.25]} & \textbf{1.09 [1.06, 1.12]} \\
+IQ3\_XXS im. & 0.152 & 0.128 & \textbf{1.19 [1.17, 1.21]} & \textbf{1.25 [1.22, 1.29]} & \textbf{1.21 [1.18, 1.24]} \\
+Q2\_K im. & 0.273 & 0.191 & \textbf{1.43 [1.40, 1.46]} & \textbf{1.76 [1.67, 1.85]} & \textbf{1.43 [1.38, 1.48]} \\
+NF4 & 0.075 & 0.040 & 1.89 [1.65, 2.18] &  &  \\
+HQQ 4-bit & 0.129 & 0.045 & 2.87 [2.44, 3.35] &  &  \\
+MLX 3-bit & 0.858 & 0.251 & 3.42 [3.09, 3.73] &  &  \\
+\bottomrule
+\end{tabular}
+\end{table}

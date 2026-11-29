@@ -1,0 +1,24 @@
+\begin{table}[h]
+\centering
+\caption{As Table~\ref{tab:gemma-lockin}, on held-out FineWeb-Edu text instead of WikiText-2.}
+\label{tab:gemma-fineweb}
+\small
+\begin{tabular}{lcccc}
+\toprule
+& \multicolumn{2}{c}{Gemma 3 1B-it} & \multicolumn{2}{c}{Gemma 3 4B-it} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Format & Original & QAT & Original & QAT \\
+\midrule
+BF16 & 0.000 & 0.117 & 0.000 & 0.042 \\
+Q8\_0 & \textbf{0.004} & 0.120 & \textbf{0.002} & 0.043 \\
+Q5\_K\_M & \textbf{0.051} & 0.140 & \textbf{0.034} & 0.061 \\
+Q4\_K\_M & \textbf{0.085} & 0.176 & \textbf{0.095} & 0.102 \\
+Q4\_K\_S & \textbf{0.111} & 0.189 & \textbf{0.108} & 0.113 \\
+Q4\_1 & \textbf{0.218} & 0.233 & 0.140 & \textbf{0.125} \\
+Q4\_0 & 0.232 & \textbf{0.054} & 0.152 & \textbf{0.071} \\
+IQ4\_NL & \textbf{0.150} & 0.204 & 0.115 & \textbf{0.108} \\
+IQ4\_XS & \textbf{0.152} & 0.207 & 0.112 & \textbf{0.107} \\
+Q3\_K\_M & 0.186 & \textbf{0.153} & 0.260 & \textbf{0.216} \\
+\bottomrule
+\end{tabular}
+\end{table}

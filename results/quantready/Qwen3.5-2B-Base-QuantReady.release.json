@@ -1,0 +1,74 @@
+{
+ "name": "Qwen3.5-2B-Base-QuantReady",
+ "tag": "r10_qwen35_2b_zd",
+ "llama_cpp_commit": "19ff817fb25e9a1b838b1d7f9f4325f7bf9779c4",
+ "original": "Qwen/Qwen3.5-2B-Base",
+ "factors": "factors/Qwen3.5-2B-Base-QuantReady.npz",
+ "evaluated_checkpoint_sha256": {
+  "model.safetensors": "067e8d7a0ae0713a73d8a712275d1dab8237001229375f7a01753d0933c625bc"
+ },
+ "rebuilt_checkpoint_sha256": {
+  "model.safetensors": "61d88042fa0b9ed9a85089a5fb3d9f3a072bc6a4879309c30c0ac79c69a155f2"
+ },
+ "hash_matches": false,
+ "weight_statistic": {
+  "max_over_median": 59.91267776489258,
+  "tensor": "model.language_model.layers.18.mlp.down_proj"
+ },
+ "weight_statistic_recorded": {
+  "max_over_median": 59.91266632080078,
+  "tensor": "model.language_model.layers.18.mlp.down_proj"
+ },
+ "weight_statistic_relative_difference": 1.9101289426175619e-07,
+ "verified": true,
+ "weights": {
+  "model.safetensors": "0cd468db0fe0d2e848e2722e77394438ae17297c00fbcd73428e2d0bba2e9c79"
+ },
+ "gguf": {
+  "Q8_0": {
+   "file": "Qwen3.5-2B-Base-QuantReady-Q8_0.gguf",
+   "bytes": 2012012288,
+   "evaluated_bytes": 2012012192,
+   "same_size": false,
+   "sha256": "235ba2e08b7d5c6cb16609e73fac0a4af03df0d79b2c1f866071fc9ec3aaba64"
+  },
+  "Q5_K_M": {
+   "file": "Qwen3.5-2B-Base-QuantReady-Q5_K_M.gguf",
+   "bytes": 1411120896,
+   "evaluated_bytes": 1411120800,
+   "same_size": false,
+   "sha256": "fb68b56f801a5c04bbfcfcbb3b939e2cc8a060c2ab71cb81f293cbc93926d667"
+  },
+  "Q4_K_M": {
+   "file": "Qwen3.5-2B-Base-QuantReady-Q4_K_M.gguf",
+   "bytes": 1274396416,
+   "evaluated_bytes": 1274396320,
+   "same_size": false,
+   "sha256": "b24ce30f25989b9865d2bccc6668fe3e8060dc4c43f11b6775a5273afd0f0cea"
+  },
+  "Q3_K_M": {
+   "file": "Qwen3.5-2B-Base-QuantReady-Q3_K_M.gguf",
+   "bytes": 1099258624,
+   "evaluated_bytes": 1099258528,
+   "same_size": false,
+   "sha256": "ca96402d86b9d1133d03e50cbf37a0f6caef72655e883568af4bb72498438ef4"
+  },
+  "BF16_bytes": 3775708928,
+  "BF16_evaluated_bytes": 3775708832
+ },
+ "kl_check": {
+  "format": "Q4_K_M",
+  "windows": 10,
+  "here": {
+   "prepared": 0.027700000000000002,
+   "original": 0.032100000000000004,
+   "advantage": 1.1588447653429603
+  },
+  "paper": {
+   "prepared": 0.027741690000000003,
+   "original": 0.03188035,
+   "advantage": 1.1491855759328289
+  }
+ },
+ "factor_archive_sha256": "68981229e4887d9b1e73e1b7fa79939c29cb779bc7eeaccb12bded067b68942b"
+}

@@ -1,0 +1,27 @@
+\begin{table}[t]
+\centering
+\caption{Instruction following after native llama.cpp exports: IFEval strict prompt-level accuracy (\%) of the
+original, Google's QAT checkpoint and anchored \method{}, each exported to BF16, Q4\_0 and Q4\_K\_M with an
+importance matrix, served by llama-server with the chat template stored in the file and scored by the evaluation
+harness; then paired differences in points over the 541 prompts, with 95\% bootstrap intervals, against the
+original's export in the same format and between \method{} and QAT. The \method{} checkpoints are retrained with
+the recorded commands (Appendix~\ref{app:compute}).}
+\label{tab:ifeval-gguf}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llccclll}
+\toprule
+ & & \multicolumn{3}{c}{Accuracy} & \multicolumn{3}{c}{Paired difference (points)} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Model & Export & Original & QAT & \method{} & QAT $-$ original & \method{} $-$ original & \method{} $-$ QAT \\
+\midrule
+Gemma 3 1B & BF16 & 54.3 & 50.1 & 53.2 & -4.3 [-7.8, -0.6] & -1.1 [-4.3, +2.0] & +3.1 [-0.4, +6.7] \\
+ & Q4\_0 & 50.3 & 54.0 & 47.9 & +3.7 [-0.2, +7.8] & -2.4 [-6.5, +1.5] & -6.1 [-10.0, -2.2] \\
+ & Q4\_K\_M im. & 53.8 & 50.3 & 52.1 & -3.5 [-7.0, +0.2] & -1.7 [-5.0, +1.8] & +1.8 [-1.7, +5.5] \\
+\midrule
+Gemma 4 E2B & BF16 & 78.2 & 78.0 & 77.1 & -0.2 [-2.8, +2.6] & -1.1 [-3.9, +1.7] & -0.9 [-3.7, +1.8] \\
+ & Q4\_0 & 74.1 & 75.8 & 74.3 & +1.7 [-1.1, +4.6] & +0.2 [-3.1, +3.5] & -1.5 [-4.8, +1.8] \\
+ & Q4\_K\_M im. & 79.1 & 75.0 & 77.1 & -4.1 [-6.8, -1.3] & -2.0 [-4.6, +0.7] & +2.0 [-1.1, +5.2] \\
+\bottomrule
+\end{tabular}
+\end{table}

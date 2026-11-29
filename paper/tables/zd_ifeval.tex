@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering
+\caption{Instruction following (IFEval, strict prompt-level accuracy, \%, 541 prompts) of native llama.cpp exports,
+served by llama-server with each file's chat template: the original, Google's Q4\_0 QAT release, zero-drift
+preparation, and its variant trained with half of its batches in the chat template (Gemma~3), each model's rows scored
+on one machine. The best entry of each row is in bold; paired intervals are given in the text.}
+\label{tab:zd-ifeval}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llcccc}
+\toprule
+Model & Export & Original & QAT & \zd{} & \zd{} (chat) \\
+\midrule
+Gemma 3 1B-it & BF16 & \textbf{55.8} & 49.7 & 55.1 & 55.1 \\
+ & Q4\_0 & 47.9 & \textbf{51.9} & 50.3 & 48.4 \\
+ & Q4\_K\_M & 52.5 & 49.4 & \textbf{53.0} & 51.8 \\
+ & Q4\_K\_M-imat & 53.2 & 47.9 & 55.3 & \textbf{56.7} \\
+ & IQ4\_XS-imat & 49.0 & 46.4 & \textbf{50.5} & 47.9 \\
+Gemma 4 E2B-it & BF16 & 77.4 & \textbf{78.2} & \textbf{78.2} & -- \\
+ & Q4\_0 & 74.9 & 75.4 & \textbf{77.3} & -- \\
+ & Q4\_K\_M & 77.3 & 75.6 & \textbf{77.8} & -- \\
+ & Q4\_K\_M-imat & \textbf{77.1} & 76.5 & \textbf{77.1} & -- \\
+ & IQ4\_XS-imat & 77.8 & -- & \textbf{78.7} & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,29 @@
+\begin{table}[t]
+\centering
+\caption{Qwen3-8B: Pre-SINQ with its documented 5{,}000-row calibration, zero-drift preparation, and zero-drift
+preparation started from Pre-SINQ's rescaled checkpoint, each against the original exported and scored on the same GPU
+type: drift of the bf16 export, geometric-mean advantage over the 30 exporters with a 95\% paired bootstrap interval,
+per tier, the number of exporters improved and the weakest exporter; the best value of each column is in bold. Below, accuracy (\%) of the unquantized original and of two deployed exports of the original and of the zero-drift checkpoint, the latter in bold where higher (lm-evaluation-harness 0.4.13 on the dequantized export: MMLU 5-shot accuracy, ARC-Challenge 25-shot and HellaSwag 10-shot normalized accuracy).}
+\label{tab:zd-presinq8b}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccccccl}
+\toprule
+Checkpoint & Drift & All 30 & 4-bit & $\le$3-bit & imatrix & Libraries & Improved & Weakest \\
+\midrule
+Pre-SINQ (5{,}000 rows) & 0.0001 & 1.47$\times$ [1.44, 1.50] & 1.40$\times$ & 1.56$\times$ & 1.11$\times$ & 1.15$\times$ & 24/30 & bnb nf4 DQ (0.08) \\
+\zd{} & 0.0001 & \textbf{1.84$\times$} [1.78, 1.91] & \textbf{2.18$\times$} & \textbf{1.59$\times$} & \textbf{1.15$\times$} & \textbf{2.67$\times$} & \textbf{28/30} & IQ3\_XS (im.) (0.95) \\
+\zd{} on Pre-SINQ & 0.0001 & 1.32$\times$ [1.29, 1.36] & 1.17$\times$ & 1.51$\times$ & 1.06$\times$ & 0.85$\times$ & 24/30 & bnb nf4 DQ (0.02) \\
+\bottomrule
+\end{tabular}
+\vspace{4pt}
+\begin{tabular}{lccc}
+\toprule
+Export (original / \zd{}) & MMLU & ARC-Challenge & HellaSwag \\
+\midrule
+Unquantized original (BF16) & 76.9 & 66.8 & 79.7 \\
+Q4\_K\_M (imatrix) & 76.1 / \textbf{76.3} & 66.3 / \textbf{67.2} & 78.9 / \textbf{79.2} \\
+Q3\_K\_M & 73.3 / \textbf{75.3} & 66.0 / 65.6 & 76.5 / \textbf{78.5} \\
+\bottomrule
+\end{tabular}
+\end{table}

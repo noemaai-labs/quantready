@@ -1,0 +1,33 @@
+\begin{table}[t]
+\centering
+\caption{The paired-bootstrap 95\% intervals behind the strongest claims, with three resampling units: evaluation
+windows drawn independently (as in the main tables), circular blocks of contiguous windows (10 windows of 512 tokens,
+or 5 of 2048), and whole WikiText-2 articles. The 100 WikiText-2 windows of 512 tokens come from 9 articles, the 25
+windows of 2048 tokens from 8; the fresh FineWeb-Edu windows span many short documents and are resampled in blocks
+only. The pairing between checkpoints and exporters is kept in every scheme. For the claim that every format improves,
+the smallest lower bound over the formats is shown. All intervals are conditional on one trained checkpoint and one
+execution configuration.}
+\label{tab:uncertainty}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
+\toprule
+Claim & Estimate & Windows & Blocks & Articles \\
+\midrule
+8B $\lambda{=}200$, WikiText-2: 21 formats, geometric mean & 1.404$\times$ & [1.381, 1.426] & [1.371, 1.433] & [1.363, 1.444] \\
+\quad importance-matrix Q4\_K\_M & 1.063$\times$ & [1.040, 1.085] & [1.043, 1.084] & [1.037, 1.086] \\
+\quad importance-matrix IQ4\_XS & 1.049$\times$ & [1.030, 1.069] & [1.027, 1.069] & [1.017, 1.084] \\
+\quad smallest lower bound of the 21 & -- & 1.030 (IQ4\_XS im.) & 1.026 (Q4\_K\_S im.) & 1.014 (Q4\_K\_S im.) \\
+8B, fresh FineWeb-Edu: 21 formats, geometric mean & 1.580$\times$ & [1.512, 1.651] & [1.487, 1.686] & -- \\
+\quad importance-matrix Q4\_K\_M & 1.212$\times$ & [1.150, 1.272] & [1.142, 1.296] & -- \\
+\quad smallest lower bound of the 21 & -- & 1.109 (IQ3\_XS im.) & 1.105 (IQ3\_XS im.) & -- \\
+8B, 2048-token windows: 8 formats, geometric mean & 1.363$\times$ & [1.323, 1.398] & [1.321, 1.404] & [1.319, 1.407] \\
+\quad importance-matrix Q4\_K\_M & 1.099$\times$ & [1.060, 1.137] & [1.060, 1.138] & [1.059, 1.136] \\
+4B $\lambda{=}200$: importance-matrix IQ4\_XS & 1.032$\times$ & [1.014, 1.049] & [1.008, 1.054] & [1.004, 1.067] \\
+\quad importance-matrix Q4\_K\_M & 0.936$\times$ & [0.916, 0.960] & [0.917, 0.955] & [0.912, 0.967] \\
+1.7B, \method{} against noise at matched drift: llama.cpp 4 bits & 1.089$\times$ & [1.078, 1.101] & [1.069, 1.106] & [1.069, 1.112] \\
+\quad llama.cpp 3 bits and below & 1.067$\times$ & [1.062, 1.072] & [1.061, 1.072] & [1.061, 1.074] \\
+\quad llama.cpp unseen types & 1.060$\times$ & [1.053, 1.067] & [1.048, 1.071] & [1.048, 1.073] \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,43 @@
+\begin{table}[h]
+\centering
+\caption{The fixed roster of 30 exporters, its precision tiers, and each exporter's relation to \method{}'s
+training distribution (seen, near or unseen; \S\ref{sec:setup}).}
+\label{tab:roster}
+\footnotesize
+\begin{tabular}{llll}
+\toprule
+Exporter & Source & Tier & Relation \\
+\midrule
+Q8\_0 & llama.cpp & 8--5 bits & near \\
+Q5\_K\_M & llama.cpp & 8--5 bits & unseen \\
+Q4\_K\_M & llama.cpp & 4 bits & unseen \\
+Q4\_K\_S & llama.cpp & 4 bits & unseen \\
+Q4\_1 & llama.cpp & 4 bits & near \\
+Q4\_0 & llama.cpp & 4 bits & seen \\
+IQ4\_NL & llama.cpp & 4 bits & unseen \\
+IQ4\_XS & llama.cpp & 4 bits & unseen \\
+Q3\_K\_L & llama.cpp & $\le$3.5 bits & unseen \\
+Q3\_K\_M & llama.cpp & $\le$3.5 bits & unseen \\
+Q3\_K\_S & llama.cpp & $\le$3.5 bits & unseen \\
+Q2\_K & llama.cpp & $\le$3.5 bits & unseen \\
+Q4\_K\_M (imatrix) & llama.cpp & 4 bits & unseen \\
+Q4\_K\_S (imatrix) & llama.cpp & 4 bits & unseen \\
+IQ4\_XS (imatrix) & llama.cpp & 4 bits & unseen \\
+Q3\_K\_M (imatrix) & llama.cpp & $\le$3.5 bits & unseen \\
+Q3\_K\_S (imatrix) & llama.cpp & $\le$3.5 bits & unseen \\
+IQ3\_M (imatrix) & llama.cpp & $\le$3.5 bits & unseen \\
+IQ3\_XS (imatrix) & llama.cpp & $\le$3.5 bits & unseen \\
+IQ3\_XXS (imatrix) & llama.cpp & $\le$3.5 bits & unseen \\
+Q2\_K (imatrix) & llama.cpp & $\le$3.5 bits & unseen \\
+IQ2\_M (imatrix) & llama.cpp & $\le$3.5 bits & unseen \\
+bitsandbytes nf4 & library & 4 bits & seen \\
+bitsandbytes nf4 double-quant & library & 4 bits & near \\
+bitsandbytes fp4 & library & 4 bits & unseen \\
+bitsandbytes fp4 double-quant & library & 4 bits & unseen \\
+hqq 4-bit g64 & library & 4 bits & near \\
+hqq 3-bit g64 & library & $\le$3.5 bits & near \\
+mlx affine 4-bit g64 & library & 4 bits & seen \\
+mlx affine 3-bit g64 & library & $\le$3.5 bits & seen \\
+\bottomrule
+\end{tabular}
+\end{table}

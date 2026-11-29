@@ -1,0 +1,30 @@
+\begin{table}[t]
+\centering
+\caption{Mean accuracy (\%) over MMLU, HellaSwag and ARC after each export, with and without the weight
+anchor; bold where a prepared checkpoint is ahead of the original. The original's rows are the evaluations of
+Table~\ref{tab:tasks}; the anchored checkpoints were scored in separate runs of the same harness, in which the
+original's means differed from these by at most 0.2 points.}
+\label{tab:anchor-tasks}
+\small
+\begin{tabular}{llcccccc}
+\toprule
+Model & Variant & BF16 & Q4\_K\_M & Q4\_K\_M im. & Q3\_K\_M & IQ3\_XXS im. & Q2\_K \\
+\midrule
+Qwen3 1.7B & Original & 50.2 & 48.9 & 49.2 & 47.1 & 47.4 & 36.9 \\
+ & \method{} & \textbf{51.4} & \textbf{49.6} & \textbf{50.5} & \textbf{49.6} & \textbf{48.6} & \textbf{43.4} \\
+ & \quad + anchor & \textbf{50.4} & 48.9 & \textbf{49.3} & \textbf{47.5} & \textbf{48.0} & \textbf{42.6} \\
+\midrule
+Qwen3 4B & Original & 55.8 & 55.5 & 56.1 & 53.6 & 53.6 & 50.2 \\
+ & \method{} & 54.4 & 54.3 & 54.9 & \textbf{54.7} & \textbf{55.6} & \textbf{51.2} \\
+ & \quad + anchor & 54.7 & 54.4 & 55.1 & 52.3 & 52.9 & \textbf{51.7} \\
+\midrule
+Qwen3 8B & Original & 57.3 & 58.9 & 56.5 & 56.6 & 54.7 & 51.6 \\
+ & \method{} & \textbf{58.3} & 58.7 & \textbf{58.4} & \textbf{59.6} & \textbf{57.2} & \textbf{52.6} \\
+ & \quad + anchor & 57.2 & 58.4 & \textbf{56.8} & \textbf{58.3} & \textbf{56.1} & \textbf{52.6} \\
+\midrule
+Gemma 3 1B & Original & 46.5 & 47.1 & 47.6 & 44.7 & 44.2 & 41.9 \\
+ & \method{} & \textbf{47.4} & \textbf{47.4} & \textbf{47.9} & \textbf{47.0} & \textbf{45.7} & \textbf{46.6} \\
+ & \quad + anchor & \textbf{47.0} & \textbf{47.6} & \textbf{47.8} & \textbf{47.0} & \textbf{44.9} & \textbf{45.3} \\
+\bottomrule
+\end{tabular}
+\end{table}

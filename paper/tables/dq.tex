@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering
+\caption{bitsandbytes 4-bit quantization of the original Qwen3-8B and of the regenerated Pre-SINQ checkpoint, KL to
+the original on the library harness's 24 held-out windows. The 4-bit codes are identical with and without double
+quantization; only the stored block scales differ. $^\ast$The tensor whose double-quantized scales are furthest off,
+the up projection of layer 2 for Pre-SINQ.}
+\label{tab:dq}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Original} & \multicolumn{2}{c}{Pre-SINQ} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Weights & NF4 & FP4 & NF4 & FP4 \\
+\midrule
+transformers, plain scales & 0.0745 & 0.1861 & 0.0344 & 0.0727 \\
+transformers, double quantization & 0.0750 & 0.1858 & 1.4443 & 1.5316 \\
+library's double-quantized weights, dequantized directly & 0.0750 & 0.1858 & 1.4443 & 1.5316 \\
+double quantization, one tensor with plain scales$^\ast$ & 0.0751 & 0.1854 & 0.0348 & 0.0732 \\
+scales compressed without the offset & 0.0758 & 0.1869 & 0.0350 & 0.0744 \\
+scales compressed with one offset per 256 scales & 0.0752 & 0.1864 & 8.5177 & 8.6310 \\
+\bottomrule
+\end{tabular}
+\end{table}

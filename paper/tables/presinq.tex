@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\caption{Preparation by training against Pre-SINQ's function-preserving rescaling and, at 1.7B, Pre-SINQ applied to
+the \method{} checkpoint, all scored against the original on the 30-exporter roster: drift, geometric-mean advantage over llama.cpp types without and with an importance
+matrix and over the data-free libraries, over the unseen exporters with the number that regress, and the worst
+exporter.}
+\label{tab:presinq}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llccccccl}
+\toprule
+Model & Preparation & Drift & Plain & Imatrix & Libraries & Unseen & Regressions & Worst \\
+\midrule
+Qwen3 1.7B & \method{}, $\lambda=50$ & 0.0099 & 1.37$\times$ & 1.14$\times$ & 2.26$\times$ & 1.38$\times$ & 4 & 0.29$\times$ (Q8\_0) \\
+ & Pre-SINQ & 0.0001 & 2.66$\times$ & 1.13$\times$ & 2.57$\times$ & 1.75$\times$ & 4 & 0.82$\times$ (IQ3\_XS im.) \\
+ & Pre-SINQ on \method{} & 0.0099 & 2.21$\times$ & 1.05$\times$ & 3.28$\times$ & 1.69$\times$ & 5 & 0.30$\times$ (Q8\_0) \\
+\midrule
+Qwen3 8B & \method{}, $\lambda=200$ & 0.0063 & 1.47$\times$ & 1.19$\times$ & 2.68$\times$ & 1.45$\times$ & 0 & 0.47$\times$ (Q8\_0) \\
+ & Pre-SINQ & 0.0001 & 2.18$\times$ & 1.11$\times$ & 1.15$\times$ & 1.43$\times$ & 5 & 0.08$\times$ (bnb nf4 double-quant) \\
+\bottomrule
+\end{tabular}
+\end{table}

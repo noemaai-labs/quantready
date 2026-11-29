@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\caption{Gemma~4 on the 30-exporter roster, scored against each original model: drift, geometric-mean advantage over
+the original's own quants in llama.cpp without and with an importance matrix, through the data-free libraries and
+overall, the number of exporters under which the checkpoint is further from the original than the original's own
+quant, and the worst exporter.}
+\label{tab:gemma4}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llcccccll}
+\toprule
+Model & Checkpoint & Drift & Plain & Imatrix & Libraries & All & Regressions & Worst \\
+\midrule
+Gemma 4 E2B & Google QAT (Q4\_0) & 0.2917 & 0.82$\times$ & 0.75$\times$ & 1.36$\times$ & 0.91$\times$ & 13/30 & 0.03$\times$ (Q8\_0) \\
+ & \method{}, $\lambda=50$ & 0.0613 & 1.30$\times$ & 1.31$\times$ & 1.82$\times$ & 1.42$\times$ & 2/30 & 0.12$\times$ (Q8\_0) \\
+\midrule
+Gemma 4 E4B & Google QAT (Q4\_0) & 0.2003 & 1.11$\times$ & 0.84$\times$ & 2.14$\times$ & 1.20$\times$ & 11/30 & 0.03$\times$ (Q8\_0) \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,44 @@
+\begin{table}[t]
+\centering
+\caption{\method{} against same-budget training baselines: geometric-mean advantage over the original model
+within each exporter group of Table~\ref{tab:main}, over the exporters measured for every arm of that size,
+and drift (the unquantized model's $E$ on WikiText-2). The last column pools the exporters of those groups whose
+format family, structure or fitting never appears in training (FP4, the k-quants and i-quants, and every
+importance-matrix type). ``+ anchor'' adds the decay towards the original
+weights of \S\ref{sec:drift} ($\lambda=50$); $^\ddagger$ the anchored and unanchored runs used different
+optimizer states (8-bit and 32-bit AdamW). Q4\_0-only training is Gemma's recipe; $^\ast$ the variant with
+half of the steps unquantized and the 8B run with $\lambda=200$ were added after the main runs. Noise replaces the quantizer by grid-free noise of
+the same width; KURE regularizes weight kurtosis~\citep{kure}; ``bit widths only'' varies the bit width within
+one format.}
+\label{tab:baselines}
+\small
+\begin{tabular}{llccccc}
+\toprule
+Model & Training & Drift & Data-free libraries & llama.cpp plain & llama.cpp imatrix & Unseen only \\
+\midrule
+Qwen3 0.6B & \method{} & 0.022 & \textbf{1.98$\times$} & \textbf{1.54$\times$} & \textbf{1.15$\times$} & \textbf{1.35$\times$} \\
+ & \quad + anchor & 0.011 & \textbf{1.88$\times$} & \textbf{1.53$\times$} & \textbf{1.17$\times$} & \textbf{1.35$\times$} \\
+ & Noise & 0.019 & \textbf{1.61$\times$} & \textbf{1.42$\times$} & \textbf{1.14$\times$} & \textbf{1.29$\times$} \\
+ & Q4\_0-only & 0.094 & \textbf{1.16$\times$} & \textbf{1.01$\times$} & 0.67$\times$ & 0.76$\times$ \\
+ & \quad half unquantized$^\ast$ & 0.018 & \textbf{1.30$\times$} & \textbf{1.28$\times$} & 1.00$\times$ & \textbf{1.06$\times$} \\
+ & KURE & 0.011 & \textbf{1.05$\times$} & \textbf{1.01$\times$} & 1.00$\times$ & \textbf{1.01$\times$} \\
+ & Bit widths only & 0.018 & \textbf{1.73$\times$} & \textbf{1.45$\times$} & \textbf{1.11$\times$} & \textbf{1.25$\times$} \\
+\midrule
+Qwen3 1.7B & \method{} & 0.021 & \textbf{2.43$\times$} & \textbf{1.72$\times$} & \textbf{1.03$\times$} & \textbf{1.35$\times$} \\
+ & \quad + anchor$^\ddagger$ & 0.011 & \textbf{2.30$\times$} & \textbf{1.69$\times$} & \textbf{1.09$\times$} & \textbf{1.37$\times$} \\
+ & Noise & 0.022 & \textbf{2.06$\times$} & \textbf{1.58$\times$} & \textbf{1.03$\times$} & \textbf{1.30$\times$} \\
+ & Q4\_0-only & 0.076 & \textbf{1.56$\times$} & \textbf{1.15$\times$} & 0.64$\times$ & 0.83$\times$ \\
+\midrule
+Qwen3 4B & \method{} & 0.033 & \textbf{1.60$\times$} & \textbf{1.12$\times$} & 0.89$\times$ & \textbf{1.04$\times$} \\
+ & \quad + anchor$^\ddagger$ & 0.015 & \textbf{1.74$\times$} & \textbf{1.30$\times$} & \textbf{1.01$\times$} & \textbf{1.18$\times$} \\
+ & Noise & 0.030 & \textbf{1.41$\times$} & \textbf{1.07$\times$} & 0.91$\times$ & \textbf{1.02$\times$} \\
+ & Q4\_0-only & 0.047 & \textbf{1.17$\times$} & 0.95$\times$ & 0.75$\times$ & 0.83$\times$ \\
+\midrule
+Qwen3 8B & \method{} & 0.035 & \textbf{2.79$\times$} & \textbf{1.37$\times$} & 0.88$\times$ & \textbf{1.15$\times$} \\
+ & \quad + anchor & 0.016 & \textbf{3.00$\times$} & \textbf{1.62$\times$} & \textbf{1.05$\times$} & \textbf{1.35$\times$} \\
+ & \quad + anchor, $\lambda=200^\ast$ & 0.007 & \textbf{2.83$\times$} & \textbf{1.68$\times$} & \textbf{1.15$\times$} & \textbf{1.43$\times$} \\
+ & Noise & 0.031 & \textbf{2.54$\times$} & \textbf{1.28$\times$} & 0.90$\times$ & \textbf{1.12$\times$} \\
+ & Q4\_0-only & 0.044 & \textbf{2.04$\times$} & \textbf{1.21$\times$} & 0.79$\times$ & 0.98$\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}

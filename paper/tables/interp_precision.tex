@@ -1,0 +1,29 @@
+\begin{table}[t]
+\centering
+\caption{Post-training interpolation of a retrained unanchored 1.7B checkpoint, $\theta_\alpha = \theta_0 +
+\alpha(\theta - \theta_0)$, through llama.cpp with the interpolated weights converted to BF16 before quantization (as
+in Table~\ref{tab:matched}) or kept in F32, next to a retrained anchored checkpoint treated the same way. Drift is the
+KL of the unquantized export to the original on 100 WikiText-2 windows; the advantages are geometric means over
+llama.cpp exporters only (4 bits, 3 bits and below, and the 19 unseen types), and regressions count the 22 llama.cpp
+exporters. The original is always scored from its own BF16 export.}
+\label{tab:interp-precision}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccccc}
+\toprule
+Source & Checkpoint & Drift & 4 bits & $\le$3 bits & Unseen & Regressions \\
+\midrule
+BF16 & $\alpha=0.25$ & 0.0095 & 1.05$\times$ & 1.16$\times$ & 1.07$\times$ & 7 \\
+BF16 & $\alpha=0.5$ & 0.0124 & 1.15$\times$ & 1.31$\times$ & 1.17$\times$ & 5 \\
+BF16 & $\alpha=0.75$ & 0.0133 & 1.23$\times$ & 1.44$\times$ & 1.26$\times$ & 5 \\
+BF16 & \method{}, no anchor & 0.0189 & 1.20$\times$ & 1.48$\times$ & 1.25$\times$ & 5 \\
+BF16 & \method{}, $\lambda=50$ & 0.0101 & 1.30$\times$ & 1.46$\times$ & 1.30$\times$ & 5 \\
+F32 & $\alpha=0.25$ & 0.0097 & 1.04$\times$ & 1.16$\times$ & 1.07$\times$ & 7 \\
+F32 & $\alpha=0.5$ & 0.0125 & 1.14$\times$ & 1.32$\times$ & 1.17$\times$ & 5 \\
+F32 & $\alpha=0.75$ & 0.0133 & 1.23$\times$ & 1.44$\times$ & 1.26$\times$ & 5 \\
+F32 & $\alpha=0.9$ & 0.0160 & 1.22$\times$ & 1.48$\times$ & 1.27$\times$ & 5 \\
+F32 & \method{}, no anchor & 0.0188 & 1.19$\times$ & 1.48$\times$ & 1.25$\times$ & 5 \\
+F32 & \method{}, $\lambda=50$ & 0.0101 & 1.30$\times$ & 1.45$\times$ & 1.30$\times$ & 5 \\
+\bottomrule
+\end{tabular}
+\end{table}
